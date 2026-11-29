@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0b1220">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>My Work Hours</title>
+<title>Cantor Hours</title>
 
 <style>
 *{box-sizing:border-box}
@@ -133,7 +133,7 @@ small{color:#a8b4c7}
  <div class="header">
   <div class="brand">
    <div class="brand-icon"><svg class="icon"><use href="#i-clock"/></svg></div>
-   <div><h1>My Work Hours</h1><p class="subtitle">PERSONAL WORK DASHBOARD</p></div>
+   <div><h1>Cantor Hours</h1><p class="subtitle">CANTOR APPS · WORK HOURS & PAY TRACKER</p></div>
   </div>
  </div>
 
@@ -170,7 +170,7 @@ small{color:#a8b4c7}
  </div>
 
  <button class="secondary" onclick="showPage('settingsPage')"><svg><use href="#i-settings"/></svg> SETTINGS</button>
- <div class="home-footer">MY WORK HOURS · PROFESSIONAL EDITION</div>
+ <div class="home-footer">CANTOR HOURS · BY CANTOR APPS</div>
 </section>
 
 <!-- SINGLE MONTHLY SHIFT CALENDAR -->
@@ -313,7 +313,7 @@ small{color:#a8b4c7}
    <div class="icon-box"><svg class="icon"><use href="#i-download"/></svg></div>
    <h2>Export your data</h2>
   </div>
-  <p class="setting-note">Download a backup containing your saved shifts and application settings. Keep this file somewhere safe.</p>
+  <p class="setting-note">Download a Cantor Hours backup containing your saved shifts and application settings. Keep this file somewhere safe.</p>
   <button onclick="backup()"><svg><use href="#i-download"/></svg> DOWNLOAD BACKUP</button>
  </div>
  <div class="card">
@@ -321,7 +321,7 @@ small{color:#a8b4c7}
    <div class="icon-box"><svg class="icon"><use href="#i-file"/></svg></div>
    <h2>Restore your data</h2>
   </div>
-  <p class="setting-note">Choose a previously exported My Work Hours backup file. Restoring replaces the current records on this device.</p>
+  <p class="setting-note">Choose a previously exported Cantor Hours backup file. Restoring replaces the current records on this device.</p>
   <label>Select backup file</label>
   <input id="restoreFile" type="file" accept=".json,application/json">
   <button onclick="restoreBackup()"><svg><use href="#i-save"/></svg> RESTORE BACKUP</button>
@@ -828,7 +828,7 @@ function render(){
 /* BACKUP EXPORT */
 function backup(){
  const data={
-  app:"My Work Hours",
+  app:"Cantor Hours",
   version:2,
   exportedAt:new Date().toISOString(),
   shifts:shifts,
@@ -838,7 +838,7 @@ function backup(){
  const url=URL.createObjectURL(blob);
  const a=document.createElement("a");
  a.href=url;
- a.download="my-work-hours-backup-"+todayString+".json";
+ a.download="cantor-hours-backup-"+todayString+".json";
  document.body.appendChild(a);
  a.click();
  a.remove();
