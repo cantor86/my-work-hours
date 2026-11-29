@@ -1,19 +1,20 @@
 
-
 {
-
-  "name": "My Work Hours",
-
-  "short_name": "Work Hours",
-
+  "name": "Cantor Hours",
+  "short_name": "Cantor Hours",
+  "description": "Professional work hours and shift management by Cantor Apps.",
   "start_url": "./",
-
+  "scope": "./",
   "display": "standalone",
-
+  "orientation": "portrait",
   "background_color": "#0b1220",
-
-  "theme_color": "#101827",
-
-  "icons": []
-
+  "theme_color": "#0b1220",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
