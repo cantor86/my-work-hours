@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0b1220">
 
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-512.png?v=3" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 
 <title>Cantor Hours</title>
 
@@ -116,15 +116,7 @@ small{color:#a8b4c7}
 <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1Z"/></symbol>
 <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-
-<!-- NEW CANTOR HOURS CALENDAR + CLOCK BRAND ICON -->
-<symbol id="i-brand" viewBox="0 0 24 24">
- <rect x="3" y="3" width="18" height="18" rx="3"/>
- <path d="M8 2v4M16 2v4M3 9h18"/>
- <circle cx="14.5" cy="15" r="4.5" fill="#064e35" stroke="white"/>
- <path d="M14.5 12.5v2.7l1.8 1.1"/>
-</symbol>
-
+<symbol id="i-brand" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 2v4M16 2v4M3 9h18"/><circle cx="14.5" cy="15" r="4.5" fill="#064e35" stroke="white"/><path d="M14.5 12.5v2.7l1.8 1.1"/></symbol>
 <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 4 3 6-7"/></symbol>
 <symbol id="i-money" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9h.01M18 15h.01"/></symbol>
 <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
@@ -140,7 +132,6 @@ small{color:#a8b4c7}
 
 <main>
 
-<!-- HOME -->
 <section id="homePage">
  <div class="header">
   <div class="brand">
@@ -148,90 +139,38 @@ small{color:#a8b4c7}
    <div><h1>Cantor Hours</h1><p class="subtitle">CANTOR APPS · WORK HOURS & PAY TRACKER</p></div>
   </div>
  </div>
-
  <div class="home-intro">
   <h2>Welcome back!</h2>
   <p>Manage your working hours and earnings in one place.</p>
  </div>
-
  <div class="menu-grid">
-  <div class="menu-item" onclick="showPage('plannerPage')">
-   <div class="menu-icon"><svg class="icon"><use href="#i-calendar"/></svg></div>
-   <strong>My Calendar</strong><small>View and manage your shifts</small>
-  </div>
-  <div class="menu-item" onclick="showPage('addPage')">
-   <div class="menu-icon"><svg class="icon"><use href="#i-clock"/></svg></div>
-   <strong>Add Shift</strong><small>Record working hours</small>
-  </div>
-  <div class="menu-item" onclick="showPage('summaryPage')">
-   <div class="menu-icon"><svg class="icon"><use href="#i-chart"/></svg></div>
-   <strong>My Summary</strong><small>Hours and earnings</small>
-  </div>
-  <div class="menu-item" onclick="showPage('reportsPage')">
-   <div class="menu-icon"><svg class="icon"><use href="#i-money"/></svg></div>
-   <strong>Reports</strong><small>Weekly and monthly</small>
-  </div>
-  <div class="menu-item" onclick="showPage('historyPage')">
-   <div class="menu-icon"><svg class="icon"><use href="#i-history"/></svg></div>
-   <strong>Shift History</strong><small>Manage saved shifts</small>
-  </div>
-  <div class="menu-item" onclick="showPage('backupPage')">
-   <div class="menu-icon"><svg class="icon"><use href="#i-download"/></svg></div>
-   <strong>Backup & Restore</strong><small>Protect your data</small>
-  </div>
+  <div class="menu-item" onclick="showPage('plannerPage')"><div class="menu-icon"><svg class="icon"><use href="#i-calendar"/></svg></div><strong>My Calendar</strong><small>View and manage your shifts</small></div>
+  <div class="menu-item" onclick="showPage('addPage')"><div class="menu-icon"><svg class="icon"><use href="#i-clock"/></svg></div><strong>Add Shift</strong><small>Record working hours</small></div>
+  <div class="menu-item" onclick="showPage('summaryPage')"><div class="menu-icon"><svg class="icon"><use href="#i-chart"/></svg></div><strong>My Summary</strong><small>Hours and earnings</small></div>
+  <div class="menu-item" onclick="showPage('reportsPage')"><div class="menu-icon"><svg class="icon"><use href="#i-money"/></svg></div><strong>Reports</strong><small>Weekly and monthly</small></div>
+  <div class="menu-item" onclick="showPage('historyPage')"><div class="menu-icon"><svg class="icon"><use href="#i-history"/></svg></div><strong>Shift History</strong><small>Manage saved shifts</small></div>
+  <div class="menu-item" onclick="showPage('backupPage')"><div class="menu-icon"><svg class="icon"><use href="#i-download"/></svg></div><strong>Backup & Restore</strong><small>Protect your data</small></div>
  </div>
-
  <button class="secondary" onclick="showPage('settingsPage')"><svg><use href="#i-settings"/></svg> SETTINGS</button>
  <div class="home-footer">CANTOR HOURS · BY CANTOR APPS</div>
 </section>
 
-<!-- SINGLE MONTHLY SHIFT CALENDAR -->
 <section id="plannerPage" class="hidden">
- <div class="topbar">
-  <button class="home-button" onclick="showPage('homePage')"><svg><use href="#i-home"/></svg></button>
-  <div><h2>My Shift Calendar</h2><p>All your shifts in one place</p></div>
- </div>
-
+ <div class="topbar"><button class="home-button" onclick="showPage('homePage')"><svg><use href="#i-home"/></svg></button><div><h2>My Shift Calendar</h2><p>All your shifts in one place</p></div></div>
  <div class="card">
-  <div class="section-heading">
-   <div class="icon-box"><svg class="icon"><use href="#i-calendar"/></svg></div>
-   <div><h2>Monthly Calendar</h2><p style="font-size:11px;margin:4px 0 0">Tap any date to add or manage a shift</p></div>
-  </div>
-
-  <div class="month-nav">
-   <button class="secondary" onclick="changeMonth(-1)" aria-label="Previous month">‹</button>
-   <strong id="calendarMonth">Month</strong>
-   <button class="secondary" onclick="changeMonth(1)" aria-label="Next month">›</button>
-  </div>
-
+  <div class="section-heading"><div class="icon-box"><svg class="icon"><use href="#i-calendar"/></svg></div><div><h2>Monthly Calendar</h2><p style="font-size:11px;margin:4px 0 0">Tap any date to add or manage a shift</p></div></div>
+  <div class="month-nav"><button class="secondary" onclick="changeMonth(-1)" aria-label="Previous month">‹</button><strong id="calendarMonth">Month</strong><button class="secondary" onclick="changeMonth(1)" aria-label="Next month">›</button></div>
   <div class="calendar" id="calendarGrid"></div>
-
-  <div class="calendar-legend">
-   <span><i class="dot"></i>Saved shift</span>
-   <span>Tap a date to add or edit</span>
-  </div>
-
-  <div class="calendar-summary">
-   <small>MONTHLY WORK SUMMARY</small>
-   <strong id="calendarHours">0.00 hours</strong>
-   <p class="report-note" id="calendarTotal" style="margin:5px 0 0"></p>
-  </div>
-
+  <div class="calendar-legend"><span><i class="dot"></i>Saved shift</span><span>Tap a date to add or edit</span></div>
+  <div class="calendar-summary"><small>MONTHLY WORK SUMMARY</small><strong id="calendarHours">0.00 hours</strong><p class="report-note" id="calendarTotal" style="margin:5px 0 0"></p></div>
   <button onclick="openNewShiftForDate(todayString)"><svg><use href="#i-plus"/></svg> ADD SHIFT</button>
  </div>
 </section>
 
-<!-- ADD SHIFT -->
 <section id="addPage" class="hidden">
- <div class="topbar">
-  <button class="home-button" onclick="showPage('homePage')"><svg><use href="#i-home"/></svg></button>
-  <div><h2>Add Shift</h2><p>Record your working hours</p></div>
- </div>
+ <div class="topbar"><button class="home-button" onclick="showPage('homePage')"><svg><use href="#i-home"/></svg></button><div><h2>Add Shift</h2><p>Record your working hours</p></div></div>
  <div class="card">
-  <div class="section-heading">
-   <div class="icon-box"><svg class="icon"><use href="#i-clock"/></svg></div>
-   <h2 id="shiftFormTitle">Add a Shift</h2>
-  </div>
+  <div class="section-heading"><div class="icon-box"><svg class="icon"><use href="#i-clock"/></svg></div><h2 id="shiftFormTitle">Add a Shift</h2></div>
   <input type="hidden" id="editingId">
   <label>Date</label><input id="date" type="date">
   <label>Start time</label><input id="start" type="time" value="09:00">
@@ -243,17 +182,10 @@ small{color:#a8b4c7}
  </div>
 </section>
 
-<!-- SUMMARY -->
 <section id="summaryPage" class="hidden">
- <div class="topbar">
-  <button class="home-button" onclick="showPage('homePage')"><svg><use href="#i-home"/></svg></button>
-  <div><h2>My Summary</h2><p>Your overall work statistics</p></div>
- </div>
+ <div class="topbar"><button class="home-button" onclick="showPage('homePage')"><svg><use href="#i-home"/></svg></button><div><h2>My Summary</h2><p>Your overall work statistics</p></div></div>
  <div class="card">
-  <div class="section-heading">
-   <div class="icon-box"><svg class="icon"><use href="#i-chart"/></svg></div>
-   <h2>All-time Summary</h2>
-  </div>
+  <div class="section-heading"><div class="icon-box"><svg class="icon"><use href="#i-chart"/></svg></div><h2>All-time Summary</h2></div>
   <div class="stats">
    <div class="stat"><div class="stat-top">Total hours</div><strong id="hours">0.00</strong></div>
    <div class="stat"><div class="stat-top">Gross earnings</div><strong id="earnings">£0.00</strong></div>
@@ -266,12 +198,8 @@ small{color:#a8b4c7}
  </div>
 </section>
 
-<!-- REPORTS -->
 <section id="reportsPage" class="hidden">
- <div class="topbar">
-  <button class="home-button" onclick="showPage('homePage')"><svg><use href="#i-home"/></svg></button>
-  <div><h2>Reports & Statistics</h2><p>Analyse your working hours and pay</p></div>
- </div>
+ <div class="topbar"><button class="home-button" onclick="showPage('homePage')"><svg><use href="#i-home"/></svg></button><div><h2>Reports & Statistics</h2><p>Analyse your working hours and pay</p></div></div>
  <div class="card">
   <h3 class="report-heading">WEEKLY REPORT</h3>
   <label>Select week (Monday)</label><input id="reportWeek" type="date">
@@ -298,44 +226,26 @@ small{color:#a8b4c7}
  </div>
 </section>
 
-<!-- HISTORY -->
 <section id="historyPage" class="hidden">
- <div class="topbar">
-  <button class="home-button" onclick="showPage('homePage')"><svg><use href="#i-home"/></svg></button>
-  <div><h2>Shift History</h2><p>View and manage saved shifts</p></div>
- </div>
+ <div class="topbar"><button class="home-button" onclick="showPage('homePage')"><svg><use href="#i-home"/></svg></button><div><h2>Shift History</h2><p>View and manage saved shifts</p></div></div>
  <div class="card">
-  <div class="section-heading">
-   <div class="icon-box"><svg class="icon"><use href="#i-history"/></svg></div>
-   <h2>Saved Shifts</h2>
-  </div>
+  <div class="section-heading"><div class="icon-box"><svg class="icon"><use href="#i-history"/></svg></div><h2>Saved Shifts</h2></div>
   <div id="history"></div>
   <button onclick="showPage('backupPage')" class="secondary"><svg><use href="#i-download"/></svg> BACKUP & RESTORE</button>
  </div>
 </section>
 
-<!-- BACKUP AND RESTORE -->
 <section id="backupPage" class="hidden">
- <div class="topbar">
-  <button class="home-button" onclick="showPage('homePage')"><svg><use href="#i-home"/></svg></button>
-  <div><h2>Backup & Restore</h2><p>Keep your work records safe</p></div>
- </div>
+ <div class="topbar"><button class="home-button" onclick="showPage('homePage')"><svg><use href="#i-home"/></svg></button><div><h2>Backup & Restore</h2><p>Keep your work records safe</p></div></div>
  <div class="card">
-  <div class="section-heading">
-   <div class="icon-box"><svg class="icon"><use href="#i-download"/></svg></div>
-   <h2>Export your data</h2>
-  </div>
+  <div class="section-heading"><div class="icon-box"><svg class="icon"><use href="#i-download"/></svg></div><h2>Export your data</h2></div>
   <p class="setting-note">Download a Cantor Hours backup containing your saved shifts and application settings. Keep this file somewhere safe.</p>
   <button onclick="backup()"><svg><use href="#i-download"/></svg> DOWNLOAD BACKUP</button>
  </div>
  <div class="card">
-  <div class="section-heading">
-   <div class="icon-box"><svg class="icon"><use href="#i-file"/></svg></div>
-   <h2>Restore your data</h2>
-  </div>
+  <div class="section-heading"><div class="icon-box"><svg class="icon"><use href="#i-file"/></svg></div><h2>Restore your data</h2></div>
   <p class="setting-note">Choose a previously exported Cantor Hours backup file. Restoring replaces the current records on this device.</p>
-  <label>Select backup file</label>
-  <input id="restoreFile" type="file" accept=".json,application/json">
+  <label>Select backup file</label><input id="restoreFile" type="file" accept=".json,application/json">
   <button onclick="restoreBackup()"><svg><use href="#i-save"/></svg> RESTORE BACKUP</button>
  </div>
  <div class="card">
@@ -348,26 +258,16 @@ small{color:#a8b4c7}
  </div>
 </section>
 
-<!-- SETTINGS -->
 <section id="settingsPage" class="hidden">
- <div class="topbar">
-  <button class="home-button" onclick="showPage('homePage')"><svg><use href="#i-home"/></svg></button>
-  <div><h2>Settings</h2><p>Personalise your work calculations</p></div>
- </div>
+ <div class="topbar"><button class="home-button" onclick="showPage('homePage')"><svg><use href="#i-home"/></svg></button><div><h2>Settings</h2><p>Personalise your work calculations</p></div></div>
  <div class="card">
-  <div class="section-heading">
-   <div class="icon-box"><svg class="icon"><use href="#i-settings"/></svg></div>
-   <h2>Pay Settings</h2>
-  </div>
-  <label>Default hourly rate (£)</label>
-  <input id="settingRate" type="number" min="0" step="0.01">
+  <div class="section-heading"><div class="icon-box"><svg class="icon"><use href="#i-settings"/></svg></div><h2>Pay Settings</h2></div>
+  <label>Default hourly rate (£)</label><input id="settingRate" type="number" min="0" step="0.01">
   <p class="setting-note">This rate is automatically filled in when you add a new shift. You can still change the rate for individual shifts.</p>
   <hr class="report-divider">
-  <label>Weekly overtime threshold (hours)</label>
-  <input id="settingThreshold" type="number" min="0.01" step="0.01">
+  <label>Weekly overtime threshold (hours)</label><input id="settingThreshold" type="number" min="0.01" step="0.01">
   <p class="setting-note">Overtime starts after this many hours in one Monday-to-Sunday week. You can change the threshold whenever you need.</p>
-  <label>Overtime pay multiplier</label>
-  <input id="settingMultiplier" type="number" min="0" step="0.1">
+  <label>Overtime pay multiplier</label><input id="settingMultiplier" type="number" min="0" step="0.1">
   <p class="setting-note">Your selected multiplier is 1.0x. This means overtime is paid at your normal hourly rate. You can change it here if your employment terms change.</p>
   <button onclick="saveSettings()"><svg><use href="#i-save"/></svg> SAVE SETTINGS</button>
  </div>
@@ -382,10 +282,8 @@ small{color:#a8b4c7}
 <script>
 "use strict";
 
-/* STORAGE AND SETTINGS */
 const STORAGE_KEY="myShifts";
 const SETTINGS_KEY="myWorkHoursSettings";
-
 const defaultSettings={rate:14.50,threshold:40,multiplier:1};
 
 function loadSettings(){
@@ -415,7 +313,6 @@ function loadShifts(){
 }
 let shifts=loadShifts();
 
-/* DATE HELPERS */
 function localDate(d){
  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 }
@@ -441,7 +338,6 @@ function weekKey(date){
  return localDate(mondayOf(new Date(date+"T12:00:00")));
 }
 
-/* INITIAL VALUES */
 const today=new Date();
 const todayString=localDate(today);
 const currentMonday=localDate(mondayOf(today));
@@ -451,7 +347,6 @@ document.getElementById("reportWeek").value=currentMonday;
 document.getElementById("reportMonth").value=todayString.substring(0,7);
 document.getElementById("rate").value=settings.rate;
 
-/* NAVIGATION */
 function showPage(pageId){
  document.querySelectorAll("main > section").forEach(section=>section.classList.add("hidden"));
  document.getElementById(pageId).classList.remove("hidden");
@@ -461,14 +356,12 @@ function showPage(pageId){
  render();
 }
 
-/* SAVE */
 function save(){
  localStorage.setItem(STORAGE_KEY,JSON.stringify(shifts));
  render();
  if(!document.getElementById("plannerPage").classList.contains("hidden"))renderCalendar();
 }
 
-/* SHIFT CALCULATION */
 function duration(start,end,br){
  const a=start.split(":").map(Number);
  const b=end.split(":").map(Number);
@@ -480,7 +373,6 @@ function hours(s){
  return Math.max(0,duration(s.start,s.end,Number(s.br))/60);
 }
 
-/* WEEKLY OVERTIME */
 function calculateOvertime(list){
  const result={};
  const groups={};
@@ -507,8 +399,6 @@ function shiftPay(s,allocation){
  const parts=allocation||{regular:h,overtime:0};
  return parts.regular*Number(s.rate)+parts.overtime*Number(s.rate)*settings.multiplier;
 }
-
-/* allocationSource allows month reports to calculate overtime across full weeks */
 function totals(list,allocationSource=list){
  const allocations=calculateOvertime(allocationSource);
  let totalHours=0,regular=0,overtime=0,pay=0;
@@ -523,7 +413,6 @@ function totals(list,allocationSource=list){
  return {totalHours,regular,overtime,pay,count:list.length,allocations};
 }
 
-/* ADD OR UPDATE SHIFT */
 function addShift(){
  const idText=document.getElementById("editingId").value;
  const date=document.getElementById("date").value;
@@ -562,14 +451,12 @@ function addShift(){
  }
 }
 
-/* NEW SHIFT FROM CALENDAR */
 function openNewShiftForDate(date){
  cancelEdit();
  document.getElementById("date").value=date;
  showPage("addPage");
 }
 
-/* EDIT SHIFT */
 function editShift(id){
  const s=shifts.find(x=>String(x.id)===String(id));
  if(!s)return;
@@ -596,14 +483,12 @@ function cancelEdit(){
  document.getElementById("rate").value=settings.rate;
 }
 
-/* DELETE SHIFT */
 function deleteShift(id){
  if(!confirm("Delete this shift?"))return;
  shifts=shifts.filter(x=>String(x.id)!==String(id));
  save();
 }
 
-/* MONTHLY SHIFT CALENDAR */
 let calendarDate=new Date(today.getFullYear(),today.getMonth(),1);
 
 function changeMonth(offset){
@@ -613,30 +498,16 @@ function changeMonth(offset){
 
 function openCalendarDate(date){
  const selected=shifts.filter(s=>s.date===date).sort((a,b)=>a.start.localeCompare(b.start));
- if(selected.length===0){
-  openNewShiftForDate(date);
-  return;
- }
- if(selected.length===1){
-  editShift(selected[0].id);
-  return;
- }
+ if(selected.length===0){openNewShiftForDate(date);return;}
+ if(selected.length===1){editShift(selected[0].id);return;}
  let message="There are "+selected.length+" shifts on this date:\n";
- selected.forEach((s,index)=>{
-  message+=(index+1+". "+s.start+" - "+s.end+"\n");
- });
+ selected.forEach((s,index)=>{message+=(index+1+". "+s.start+" - "+s.end+"\n");});
  message+="\nEnter the number of the shift you want to edit, or press Cancel to add another shift.";
  const answer=prompt(message);
- if(answer===null){
-  openNewShiftForDate(date);
-  return;
- }
+ if(answer===null){openNewShiftForDate(date);return;}
  const choice=Number(answer);
- if(Number.isInteger(choice)&&choice>=1&&choice<=selected.length){
-  editShift(selected[choice-1].id);
- }else{
-  alert("Please choose a valid shift number.");
- }
+ if(Number.isInteger(choice)&&choice>=1&&choice<=selected.length)editShift(selected[choice-1].id);
+ else alert("Please choose a valid shift number.");
 }
 
 function renderCalendar(){
@@ -648,8 +519,7 @@ function renderCalendar(){
  const grid=document.getElementById("calendarGrid");
  if(!grid)return;
 
- document.getElementById("calendarMonth").textContent=
-  calendarDate.toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+ document.getElementById("calendarMonth").textContent=calendarDate.toLocaleDateString("en-GB",{month:"long",year:"numeric"});
  grid.innerHTML="";
 
  ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach(d=>{
@@ -672,12 +542,10 @@ function renderCalendar(){
  for(let day=1;day<=days;day++){
   const date=localDate(new Date(year,month,day));
   const selected=shifts.filter(s=>s.date===date).sort((a,b)=>a.start.localeCompare(b.start));
-
   const cell=document.createElement("div");
   cell.className="calendar-day";
   if(selected.length)cell.classList.add("worked");
   if(date===todayString)cell.classList.add("today");
-
   const number=document.createElement("strong");
   number.textContent=day;
   cell.append(number);
@@ -702,21 +570,15 @@ function renderCalendar(){
    empty.textContent="—";
    cell.append(empty);
   }
-
-  cell.title=selected.length?
-   selected.length+" shift(s): "+selected.map(s=>s.start+"–"+s.end).join(", "):
-   "Tap to add a shift";
-
+  cell.title=selected.length?selected.length+" shift(s): "+selected.map(s=>s.start+"–"+s.end).join(", "):"Tap to add a shift";
   cell.addEventListener("click",()=>openCalendarDate(date));
   grid.append(cell);
  }
 
  document.getElementById("calendarHours").textContent=monthTotals.totalHours.toFixed(2)+" hours";
- document.getElementById("calendarTotal").textContent=
-  workedDays+" days worked · "+monthShifts.length+" shifts · £"+monthTotals.pay.toFixed(2)+" estimated gross";
+ document.getElementById("calendarTotal").textContent=workedDays+" days worked · "+monthShifts.length+" shifts · £"+monthTotals.pay.toFixed(2)+" estimated gross";
 }
 
-/* REPORTS */
 function weeklyReport(){
  const value=document.getElementById("reportWeek").value;
  if(!validDate(value))return;
@@ -733,7 +595,6 @@ function weeklyReport(){
  setText("weeklyOvertime",t.overtime.toFixed(2));
  setText("weeklyRegular",t.regular.toFixed(2));
 }
-
 function monthlyReport(){
  const month=document.getElementById("reportMonth").value;
  if(!/^\d{4}-\d{2}$/.test(month))return;
@@ -759,7 +620,6 @@ function setText(id,value){
  document.getElementById(id).textContent=value;
 }
 
-/* SETTINGS */
 function loadSettingsForm(){
  document.getElementById("settingRate").value=settings.rate;
  document.getElementById("settingThreshold").value=settings.threshold;
@@ -784,7 +644,6 @@ function saveSettings(){
  alert("Settings saved successfully!");
 }
 
-/* HISTORY AND DASHBOARD */
 function render(){
  const box=document.getElementById("history");
  box.innerHTML="";
@@ -801,10 +660,8 @@ function render(){
   const title=document.createElement("b");
   title.textContent=formatDate(s.date)+" · "+h.toFixed(2)+" hours";
   const detail=document.createElement("small");
-  detail.textContent=s.start+" - "+s.end+" · "+s.br+" min break · £"+pay.toFixed(2)+
-   (allocation.overtime>0?" · "+allocation.overtime.toFixed(2)+" OT hours":"");
+  detail.textContent=s.start+" - "+s.end+" · "+s.br+" min break · £"+pay.toFixed(2)+(allocation.overtime>0?" · "+allocation.overtime.toFixed(2)+" OT hours":"");
   info.append(title,document.createElement("br"),detail);
-
   const actions=document.createElement("div");
   actions.className="actions";
   const edit=document.createElement("button");
@@ -820,9 +677,7 @@ function render(){
   box.append(row);
  });
 
- if(!shifts.length){
-  box.innerHTML='<div class="empty-history"><svg><use href="#i-file"/></svg><div>No shifts recorded yet.</div></div>';
- }
+ if(!shifts.length)box.innerHTML='<div class="empty-history"><svg><use href="#i-file"/></svg><div>No shifts recorded yet.</div></div>';
 
  setText("hours",all.totalHours.toFixed(2));
  setText("earnings","£"+all.pay.toFixed(2));
@@ -830,22 +685,14 @@ function render(){
  setText("overtimeHours",all.overtime.toFixed(2));
  setText("regularHours",all.regular.toFixed(2));
  setText("averageHours",(all.count?all.totalHours/all.count:0).toFixed(2));
- setText("overtimeSummaryNote",
-  "Weekly overtime threshold: "+settings.threshold+" hours · Overtime multiplier: "+settings.multiplier.toFixed(2)+"x.");
+ setText("overtimeSummaryNote","Weekly overtime threshold: "+settings.threshold+" hours · Overtime multiplier: "+settings.multiplier.toFixed(2)+"x.");
  setText("backupCount",shifts.length);
  weeklyReport();
  monthlyReport();
 }
 
-/* BACKUP EXPORT */
 function backup(){
- const data={
-  app:"Cantor Hours",
-  version:2,
-  exportedAt:new Date().toISOString(),
-  shifts:shifts,
-  settings:settings
- };
+ const data={app:"Cantor Hours",version:2,exportedAt:new Date().toISOString(),shifts:shifts,settings:settings};
  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
  const url=URL.createObjectURL(blob);
  const a=document.createElement("a");
@@ -857,7 +704,6 @@ function backup(){
  setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
 
-/* BACKUP RESTORE */
 async function restoreBackup(){
  const fileInput=document.getElementById("restoreFile");
  const file=fileInput.files&&fileInput.files[0];
@@ -867,24 +713,17 @@ async function restoreBackup(){
   const data=JSON.parse(content);
   const imported=Array.isArray(data)?data:data.shifts;
   if(!Array.isArray(imported))throw new Error("Invalid backup format.");
-
   const clean=imported.map((s,index)=>{
-   if(!s||!validDate(s.date)||!validTime(s.start)||!validTime(s.end))
-    throw new Error("The backup contains an invalid shift.");
+   if(!s||!validDate(s.date)||!validTime(s.start)||!validTime(s.end))throw new Error("The backup contains an invalid shift.");
    const br=Number(s.br),rate=Number(s.rate);
-   if(!Number.isFinite(br)||!Number.isFinite(rate)||br<0||rate<0||duration(s.start,s.end,br)<=0)
-    throw new Error("The backup contains invalid hours or pay details.");
+   if(!Number.isFinite(br)||!Number.isFinite(rate)||br<0||rate<0||duration(s.start,s.end,br)<=0)throw new Error("The backup contains invalid hours or pay details.");
    return {...s,id:s.id??(Date.now()+index),br,rate};
   });
-
   if(!confirm("Restore "+clean.length+" shifts? This will replace the shifts currently saved on this device."))return;
-
   shifts=clean;
   if(!Array.isArray(data)&&data.settings){
    const next={...defaultSettings,...data.settings};
-   if(Number.isFinite(Number(next.rate))&&Number(next.rate)>=0&&
-    Number.isFinite(Number(next.threshold))&&Number(next.threshold)>0&&
-    Number.isFinite(Number(next.multiplier))&&Number(next.multiplier)>=0){
+   if(Number.isFinite(Number(next.rate))&&Number(next.rate)>=0&&Number.isFinite(Number(next.threshold))&&Number(next.threshold)>0&&Number.isFinite(Number(next.multiplier))&&Number(next.multiplier)>=0){
     settings={rate:Number(next.rate),threshold:Number(next.threshold),multiplier:Number(next.multiplier)};
     saveSettingsData();
    }
@@ -899,10 +738,8 @@ async function restoreBackup(){
  }
 }
 
-/* STARTUP */
 renderCalendar();
 render();
-
 </script>
 </body>
 </html>
