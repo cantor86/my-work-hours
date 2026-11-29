@@ -16,7 +16,7 @@
 *{box-sizing:border-box}
 body{margin:0;padding:16px;background:#0b1220;color:#f4f7fb;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 main{max-width:600px;margin:auto}
-h1{color:#42b883;font-size:28px;margin:8px 0}
+h1{color:#ffffff;font-size:28px;margin:8px 0}
 h2{font-size:19px;margin:0}
 h3{font-size:15px}
 p{color:#94a3b8}
@@ -29,11 +29,30 @@ button:active{transform:scale(.98)}
 button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 svg.icon{width:27px;height:27px;stroke:white;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hidden{display:none!important}
-.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+
+.header{display:flex;align-items:center;justify-content:flex-start;margin-bottom:22px}
 .brand{display:flex;align-items:center;gap:11px}
-.brand-icon{width:46px;height:46px;background:linear-gradient(145deg,#239b65,#064e35);border-radius:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(35,155,101,.22)}
-.brand-icon svg{width:29px;height:29px}
+.brand-icon{
+ width:auto;
+ min-height:54px;
+ padding:12px 20px;
+ background:#0b1220;
+ border:1px solid #26354a;
+ border-radius:13px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ box-shadow:none;
+}
+.brand-icon span{
+ color:#ffffff;
+ font-size:24px;
+ font-weight:700;
+ letter-spacing:.3px;
+ white-space:nowrap;
+}
 .subtitle{font-size:12px;color:#94a3b8;margin:3px 0}
+
 .home-intro{background:linear-gradient(135deg,#173d32,#151f30);border:1px solid #285b45;border-radius:18px;padding:20px;margin:20px 0 24px}
 .home-intro h2{font-size:20px;margin-bottom:7px}
 .home-intro p{font-size:13px;margin:0}
@@ -95,6 +114,7 @@ small{color:#a8b4c7}
 .calendar-summary small{font-size:11px}
 .setting-note{font-size:12px;color:#94a3b8;line-height:1.6}
 .badge{display:inline-block;padding:4px 8px;border-radius:7px;background:#173c32;color:#42b883;font-size:11px}
+
 @media(max-width:380px){
  body{padding:11px}.card{padding:14px}
  .menu-item{min-height:135px;padding:13px 7px}
@@ -106,6 +126,7 @@ small{color:#a8b4c7}
  .calendar{gap:3px}
  .calendar-day{min-height:76px;padding:5px 2px}
  .calendar-day .shift-time{font-size:8px}
+ .brand-icon span{font-size:21px}
 }
 </style>
 </head>
@@ -135,14 +156,17 @@ small{color:#a8b4c7}
 <section id="homePage">
  <div class="header">
   <div class="brand">
-   <div class="brand-icon"><svg class="icon"><use href="#i-brand"/></svg></div>
-   <div><h1>Cantor Hours</h1><p class="subtitle">CANTOR APPS · WORK HOURS & PAY TRACKER</p></div>
+   <div class="brand-icon">
+    <span>Cantor Hours</span>
+   </div>
   </div>
  </div>
+
  <div class="home-intro">
   <h2>Welcome back!</h2>
   <p>Manage your working hours and earnings in one place.</p>
  </div>
+
  <div class="menu-grid">
   <div class="menu-item" onclick="showPage('plannerPage')"><div class="menu-icon"><svg class="icon"><use href="#i-calendar"/></svg></div><strong>My Calendar</strong><small>View and manage your shifts</small></div>
   <div class="menu-item" onclick="showPage('addPage')"><div class="menu-icon"><svg class="icon"><use href="#i-clock"/></svg></div><strong>Add Shift</strong><small>Record working hours</small></div>
@@ -151,6 +175,7 @@ small{color:#a8b4c7}
   <div class="menu-item" onclick="showPage('historyPage')"><div class="menu-icon"><svg class="icon"><use href="#i-history"/></svg></div><strong>Shift History</strong><small>Manage saved shifts</small></div>
   <div class="menu-item" onclick="showPage('backupPage')"><div class="menu-icon"><svg class="icon"><use href="#i-download"/></svg></div><strong>Backup & Restore</strong><small>Protect your data</small></div>
  </div>
+
  <button class="secondary" onclick="showPage('settingsPage')"><svg><use href="#i-settings"/></svg> SETTINGS</button>
  <div class="home-footer">CANTOR HOURS · BY CANTOR APPS</div>
 </section>
