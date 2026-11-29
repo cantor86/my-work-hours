@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1220">
 
 <link rel="manifest" href="manifest.json">
@@ -13,110 +13,185 @@
 <title>Cantor Hours</title>
 
 <style>
+:root{
+ --bg:#0b1220;
+ --panel:#151f30;
+ --panel2:#101a29;
+ --border:#29394f;
+ --green:#42b883;
+ --green-dark:#176b45;
+ --white:#f4f7fb;
+ --muted:#94a3b8;
+ --red:#b45360;
+ --blue:#28699e;
+}
 *{box-sizing:border-box}
-body{margin:0;padding:16px;background:#0b1220;color:#f4f7fb;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-main{max-width:600px;margin:auto}
-h1{color:#ffffff;font-size:28px;margin:8px 0}
+body{
+ margin:0;padding:18px;
+ padding-bottom:calc(22px + env(safe-area-inset-bottom));
+ background:var(--bg);color:var(--white);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ min-height:100vh;
+}
+main{max-width:620px;margin:auto}
+h1{font-size:28px;margin:8px 0}
 h2{font-size:19px;margin:0}
 h3{font-size:15px}
-p{color:#94a3b8}
-.card{background:#151f30;padding:18px;border:1px solid #26354a;border-radius:18px;margin:16px 0}
-label{display:block;color:#a8b4c7;margin:12px 0 5px;font-size:14px}
-input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #39465b;background:#0b1220;color:white;font-size:16px;outline:none}
-input:focus,select:focus{border-color:#42b883}
-button{padding:13px;border:0;border-radius:10px;background:#42b883;color:#062116;font-weight:700;font-size:14px;margin-top:12px;width:100%;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
-button:active{transform:scale(.98)}
-button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-svg.icon{width:27px;height:27px;stroke:white;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+p{color:var(--muted)}
+button,input,select{font:inherit}
+button{
+ padding:13px;border:0;border-radius:11px;
+ background:var(--green);color:#062116;
+ font-weight:750;font-size:14px;
+ margin-top:12px;width:100%;
+ cursor:pointer;display:flex;
+ align-items:center;justify-content:center;gap:8px;
+ transition:transform .15s,filter .15s;
+}
+button:active{transform:scale(.98);filter:brightness(.9)}
+button svg{
+ width:19px;height:19px;stroke:currentColor;
+ fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+}
+svg.icon{
+ width:27px;height:27px;stroke:white;fill:none;
+ stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+}
 .hidden{display:none!important}
-
-.header{display:flex;align-items:center;justify-content:flex-start;margin-bottom:22px}
-.brand{display:flex;align-items:center;gap:11px}
+.card{
+ background:var(--panel);padding:19px;
+ border:1px solid var(--border);border-radius:19px;margin:16px 0;
+ box-shadow:0 8px 25px rgba(0,0,0,.12);
+}
+label{display:block;color:#a8b4c7;margin:14px 0 6px;font-size:13px}
+input,select{
+ width:100%;padding:13px;border-radius:11px;
+ border:1px solid #39465b;background:var(--bg);
+ color:white;font-size:16px;outline:none;
+}
+input:focus,select:focus{border-color:var(--green)}
+input[type="file"]{font-size:13px}
+.secondary{background:#26354a;color:#e2e8f0}
+.danger{background:#713b46;color:white}
+.header{display:flex;align-items:center;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}
 .brand-icon{
- width:auto;
- min-height:54px;
- padding:12px 20px;
- background:#0b1220;
- border:1px solid #26354a;
- border-radius:13px;
- display:flex;
- align-items:center;
- justify-content:center;
- box-shadow:none;
+ min-height:58px;padding:12px 20px;
+ background:linear-gradient(135deg,#172b42,#101a29);
+ border:1px solid #354760;border-radius:14px;
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 5px 18px rgba(0,0,0,.2);
 }
 .brand-icon span{
- color:#ffffff;
- font-size:24px;
- font-weight:700;
- letter-spacing:.3px;
- white-space:nowrap;
+ color:white;font-size:24px;font-weight:800;
+ letter-spacing:.4px;white-space:nowrap;
 }
-.subtitle{font-size:12px;color:#94a3b8;margin:3px 0}
-
-.home-intro{background:linear-gradient(135deg,#173d32,#151f30);border:1px solid #285b45;border-radius:18px;padding:20px;margin:20px 0 24px}
-.home-intro h2{font-size:20px;margin-bottom:7px}
-.home-intro p{font-size:13px;margin:0}
-.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.menu-item{background:#151f30;border:1px solid #26354a;border-radius:17px;padding:18px 10px;min-height:145px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;cursor:pointer}
-.menu-item:active{transform:scale(.96);background:#1d3041}
-.menu-icon{width:67px;height:67px;border-radius:16px;background:linear-gradient(145deg,#239b65,#176b45);display:flex;align-items:center;justify-content:center;box-shadow:0 5px 14px rgba(35,155,101,.2)}
+.subtitle{font-size:11px;color:var(--muted);margin:4px 0}
+.home-intro{
+ background:linear-gradient(135deg,#173d32,#151f30);
+ border:1px solid #285b45;border-radius:19px;
+ padding:22px;margin:20px 0 24px;
+}
+.home-intro h2{font-size:21px;margin-bottom:7px}
+.home-intro p{font-size:13px;margin:0;line-height:1.6}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.menu-item{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:17px;padding:18px 10px;min-height:148px;
+ display:flex;flex-direction:column;align-items:center;
+ justify-content:center;gap:11px;cursor:pointer;
+ transition:.15s;
+}
+.menu-item:active{transform:scale(.97);background:#1d3041}
+.menu-icon{
+ width:67px;height:67px;border-radius:17px;
+ background:linear-gradient(145deg,#239b65,#176b45);
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 5px 14px rgba(35,155,101,.2);
+}
 .menu-icon svg{width:34px;height:34px}
-.menu-item strong{font-size:14px;color:#f4f7fb}
-.menu-item small{font-size:11px;color:#94a3b8;text-align:center}
-.home-footer{text-align:center;color:#64748b;font-size:11px;margin:25px 0 12px}
+.menu-item strong{font-size:14px;color:var(--white)}
+.menu-item small{font-size:11px;color:var(--muted);text-align:center}
+.home-footer{text-align:center;color:#64748b;font-size:11px;margin:26px 0 12px;letter-spacing:.5px}
 .topbar{display:flex;align-items:center;gap:13px;margin:8px 0 22px}
-.home-button{width:45px;height:45px;min-width:45px;margin:0;padding:0;background:#176b45;color:white;border-radius:12px}
+.home-button{
+ width:45px;height:45px;min-width:45px;margin:0;
+ padding:0;background:var(--green-dark);color:white;border-radius:12px;
+}
 .home-button svg{width:22px;height:22px}
 .topbar h2{font-size:19px}
 .topbar p{font-size:11px;margin:4px 0 0}
 .section-heading{display:flex;align-items:center;gap:13px;margin-bottom:20px}
-.icon-box{width:46px;height:46px;min-width:46px;background:#176b45;border-radius:13px;display:flex;align-items:center;justify-content:center}
+.icon-box{
+ width:46px;height:46px;min-width:46px;
+ background:var(--green-dark);border-radius:13px;
+ display:flex;align-items:center;justify-content:center;
+}
 .icon-box svg{width:24px;height:24px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat{background:#0b1220;border:1px solid #26354a;padding:13px;border-radius:13px;min-width:0}
-.stat-top{display:flex;align-items:center;gap:7px;color:#a8b4c7;font-size:12px}
-.stat-icon{width:28px;height:28px;background:#173c32;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#42b883}
-.stat-icon svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
-.stat strong{display:block;font-size:23px;margin-top:10px;color:#42b883;overflow-wrap:anywhere}
-.report-heading{color:#42b883;margin:22px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{
+ background:var(--bg);border:1px solid var(--border);
+ padding:14px;border-radius:13px;min-width:0;
+}
+.stat-top{color:#a8b4c7;font-size:12px}
+.stat strong{
+ display:block;font-size:23px;margin-top:10px;
+ color:var(--green);overflow-wrap:anywhere;
+}
+.report-heading{color:var(--green);margin:22px 0 8px}
 .report-note{color:#8fa0b7;font-size:12px;line-height:1.6;margin-top:14px}
 .report-divider{border:0;border-top:1px solid #39465b;margin:22px 0}
-.entry{border-top:1px solid #39465b;padding:14px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.entry b{font-size:14px}
+.entry{
+ border-top:1px solid #39465b;padding:14px 0;
+ display:flex;justify-content:space-between;align-items:center;gap:8px;
+}
+.entry b{font-size:13px}
+.entry small{display:inline-block;line-height:1.6;margin-top:5px}
 small{color:#a8b4c7}
 .actions{display:flex;gap:7px;flex-shrink:0}
 .actions button{width:auto;margin:0;padding:9px 10px;font-size:11px}
-.edit{background:#28699e;color:white}
+.edit{background:var(--blue);color:white}
 .delete{background:#713b46;color:white}
-.empty-history{text-align:center;padding:25px 10px;color:#8fa0b7}
-.empty-history svg{width:35px;height:35px;stroke:#42b883}
-.secondary{background:#26354a;color:#e2e8f0}
-.danger{background:#713b46;color:white}
+.empty-history{text-align:center;padding:27px 10px;color:#8fa0b7}
+.empty-history svg{width:35px;height:35px;stroke:var(--green)}
+.badge{
+ display:inline-block;padding:4px 8px;border-radius:7px;
+ background:#173c32;color:var(--green);font-size:11px;
+}
+.setting-note{font-size:12px;color:var(--muted);line-height:1.7}
 
-/* MONTHLY SHIFT CALENDAR */
+/* CALENDAR */
 .month-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .month-nav button{width:44px;min-width:44px;margin:0;padding:10px;font-size:22px}
-.month-nav strong{color:#42b883;text-align:center;font-size:17px}
+.month-nav strong{color:var(--green);text-align:center;font-size:17px}
 .calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
-.calendar-head{text-align:center;color:#94a3b8;font-size:11px;padding:7px 0;font-weight:700}
-.calendar-day{min-width:0;min-height:88px;background:#0b1220;border:1px solid #26354a;border-radius:9px;padding:6px 3px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;overflow:hidden}
+.calendar-head{text-align:center;color:var(--muted);font-size:11px;padding:7px 0;font-weight:700}
+.calendar-day{
+ min-width:0;min-height:88px;background:var(--bg);
+ border:1px solid var(--border);border-radius:9px;
+ padding:6px 3px;text-align:center;cursor:pointer;
+ display:flex;flex-direction:column;align-items:center;gap:4px;
+ overflow:hidden;
+}
 .calendar-day strong{font-size:13px;align-self:flex-start;padding-left:3px}
-.calendar-day.today{outline:2px solid #42b883}
+.calendar-day.today{outline:2px solid var(--green)}
 .calendar-day.worked{border-color:#239b65;background:#12372b}
 .calendar-day.empty{visibility:hidden}
-.calendar-day .shift-time{display:block;width:100%;font-size:9px;line-height:1.25;color:#b9f5d6;background:#176b45;border-radius:4px;padding:3px 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.calendar-day .more-shifts{font-size:9px;color:#42b883;font-weight:700}
+.calendar-day .shift-time{
+ display:block;width:100%;font-size:9px;line-height:1.25;
+ color:#b9f5d6;background:#176b45;border-radius:4px;
+ padding:3px 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.calendar-day .more-shifts{font-size:9px;color:var(--green);font-weight:700}
 .calendar-day .no-shift{font-size:9px;color:#53647b}
-.calendar-legend{display:flex;gap:14px;flex-wrap:wrap;color:#94a3b8;font-size:11px;margin-top:13px}
+.calendar-legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:13px}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#239b65;margin-right:5px}
-.calendar-summary{background:#0b1220;border:1px solid #26354a;border-radius:12px;padding:13px;margin-top:16px}
-.calendar-summary strong{display:block;color:#42b883;font-size:20px;margin-top:4px}
+.calendar-summary{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px;margin-top:16px}
+.calendar-summary strong{display:block;color:var(--green);font-size:21px;margin-top:5px}
 .calendar-summary small{font-size:11px}
-.setting-note{font-size:12px;color:#94a3b8;line-height:1.6}
-.badge{display:inline-block;padding:4px 8px;border-radius:7px;background:#173c32;color:#42b883;font-size:11px}
-
 @media(max-width:380px){
- body{padding:11px}.card{padding:14px}
+ body{padding:11px}
+ .card{padding:14px}
  .menu-item{min-height:135px;padding:13px 7px}
  .menu-icon{width:60px;height:60px}
  .entry{align-items:flex-start}
@@ -137,10 +212,8 @@ small{color:#a8b4c7}
 <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1Z"/></symbol>
 <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-<symbol id="i-brand" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 2v4M16 2v4M3 9h18"/><circle cx="14.5" cy="15" r="4.5" fill="#064e35" stroke="white"/><path d="M14.5 12.5v2.7l1.8 1.1"/></symbol>
 <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 4 3 6-7"/></symbol>
 <symbol id="i-money" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9h.01M18 15h.01"/></symbol>
-<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
 <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
 <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></symbol>
 <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h9"/></symbol>
@@ -153,12 +226,11 @@ small{color:#a8b4c7}
 
 <main>
 
+<!-- HOME -->
 <section id="homePage">
  <div class="header">
   <div class="brand">
-   <div class="brand-icon">
-    <span>Cantor Hours</span>
-   </div>
+   <div class="brand-icon"><span>Cantor Hours</span></div>
   </div>
  </div>
 
@@ -168,34 +240,76 @@ small{color:#a8b4c7}
  </div>
 
  <div class="menu-grid">
-  <div class="menu-item" onclick="showPage('plannerPage')"><div class="menu-icon"><svg class="icon"><use href="#i-calendar"/></svg></div><strong>My Calendar</strong><small>View and manage your shifts</small></div>
-  <div class="menu-item" onclick="showPage('addPage')"><div class="menu-icon"><svg class="icon"><use href="#i-clock"/></svg></div><strong>Add Shift</strong><small>Record working hours</small></div>
-  <div class="menu-item" onclick="showPage('summaryPage')"><div class="menu-icon"><svg class="icon"><use href="#i-chart"/></svg></div><strong>My Summary</strong><small>Hours and earnings</small></div>
-  <div class="menu-item" onclick="showPage('reportsPage')"><div class="menu-icon"><svg class="icon"><use href="#i-money"/></svg></div><strong>Reports</strong><small>Weekly and monthly</small></div>
-  <div class="menu-item" onclick="showPage('historyPage')"><div class="menu-icon"><svg class="icon"><use href="#i-history"/></svg></div><strong>Shift History</strong><small>Manage saved shifts</small></div>
-  <div class="menu-item" onclick="showPage('backupPage')"><div class="menu-icon"><svg class="icon"><use href="#i-download"/></svg></div><strong>Backup & Restore</strong><small>Protect your data</small></div>
+  <div class="menu-item" onclick="showPage('plannerPage')">
+   <div class="menu-icon"><svg class="icon"><use href="#i-calendar"/></svg></div>
+   <strong>My Calendar</strong><small>View and manage your shifts</small>
+  </div>
+  <div class="menu-item" onclick="openNewShiftForDate(todayString)">
+   <div class="menu-icon"><svg class="icon"><use href="#i-clock"/></svg></div>
+   <strong>Add Shift</strong><small>Record working hours</small>
+  </div>
+  <div class="menu-item" onclick="showPage('summaryPage')">
+   <div class="menu-icon"><svg class="icon"><use href="#i-chart"/></svg></div>
+   <strong>My Summary</strong><small>Hours and earnings</small>
+  </div>
+  <div class="menu-item" onclick="showPage('reportsPage')">
+   <div class="menu-icon"><svg class="icon"><use href="#i-money"/></svg></div>
+   <strong>Reports</strong><small>Weekly and monthly</small>
+  </div>
+  <div class="menu-item" onclick="showPage('historyPage')">
+   <div class="menu-icon"><svg class="icon"><use href="#i-history"/></svg></div>
+   <strong>Shift History</strong><small>Manage saved shifts</small>
+  </div>
+  <div class="menu-item" onclick="showPage('backupPage')">
+   <div class="menu-icon"><svg class="icon"><use href="#i-download"/></svg></div>
+   <strong>Backup & Restore</strong><small>Protect your data</small>
+  </div>
  </div>
 
- <button class="secondary" onclick="showPage('settingsPage')"><svg><use href="#i-settings"/></svg> SETTINGS</button>
+ <button class="secondary" onclick="showPage('settingsPage')">
+  <svg><use href="#i-settings"/></svg> SETTINGS
+ </button>
  <div class="home-footer">CANTOR HOURS · BY CANTOR APPS</div>
 </section>
 
+<!-- CALENDAR -->
 <section id="plannerPage" class="hidden">
- <div class="topbar"><button class="home-button" onclick="showPage('homePage')"><svg><use href="#i-home"/></svg></button><div><h2>My Shift Calendar</h2><p>All your shifts in one place</p></div></div>
+ <div class="topbar">
+  <button class="home-button" onclick="showPage('homePage')"><svg><use href="#i-home"/></svg></button>
+  <div><h2>My Shift Calendar</h2><p>All your shifts in one place</p></div>
+ </div>
  <div class="card">
-  <div class="section-heading"><div class="icon-box"><svg class="icon"><use href="#i-calendar"/></svg></div><div><h2>Monthly Calendar</h2><p style="font-size:11px;margin:4px 0 0">Tap any date to add or manage a shift</p></div></div>
-  <div class="month-nav"><button class="secondary" onclick="changeMonth(-1)" aria-label="Previous month">‹</button><strong id="calendarMonth">Month</strong><button class="secondary" onclick="changeMonth(1)" aria-label="Next month">›</button></div>
+  <div class="section-heading">
+   <div class="icon-box"><svg class="icon"><use href="#i-calendar"/></svg></div>
+   <div><h2>Monthly Calendar</h2><p style="font-size:11px;margin:4px 0 0">Tap any date to add or manage a shift</p></div>
+  </div>
+  <div class="month-nav">
+   <button class="secondary" onclick="changeMonth(-1)" aria-label="Previous month">‹</button>
+   <strong id="calendarMonth">Month</strong>
+   <button class="secondary" onclick="changeMonth(1)" aria-label="Next month">›</button>
+  </div>
   <div class="calendar" id="calendarGrid"></div>
   <div class="calendar-legend"><span><i class="dot"></i>Saved shift</span><span>Tap a date to add or edit</span></div>
-  <div class="calendar-summary"><small>MONTHLY WORK SUMMARY</small><strong id="calendarHours">0.00 hours</strong><p class="report-note" id="calendarTotal" style="margin:5px 0 0"></p></div>
-  <button onclick="openNewShiftForDate(todayString)"><svg><use href="#i-plus"/></svg> ADD SHIFT</button>
+  <div class="calendar-summary">
+   <small>MONTHLY WORK SUMMARY</small>
+   <strong id="calendarHours">0.00 hours</strong>
+   <p class="report-note" id="calendarTotal" style="margin:5px 0 0"></p>
+  </div>
+  <button onclick="openNewShiftForDate(todayString)"><svg><use href="#i-plus"/></svg> ADD SHIFT TODAY</button>
  </div>
 </section>
 
+<!-- ADD SHIFT -->
 <section id="addPage" class="hidden">
- <div class="topbar"><button class="home-button" onclick="showPage('homePage')"><svg><use href="#i-home"/></svg></button><div><h2>Add Shift</h2><p>Record your working hours</p></div></div>
+ <div class="topbar">
+  <button class="home-button" onclick="showPage('homePage')"><svg><use href="#i-home"/></svg></button>
+  <div><h2>Add Shift</h2><p>Record your working hours</p></div>
+ </div>
  <div class="card">
-  <div class="section-heading"><div class="icon-box"><svg class="icon"><use href="#i-clock"/></svg></div><h2 id="shiftFormTitle">Add a Shift</h2></div>
+  <div class="section-heading">
+   <div class="icon-box"><svg class="icon"><use href="#i-clock"/></svg></div>
+   <h2 id="shiftFormTitle">Add a Shift</h2>
+  </div>
   <input type="hidden" id="editingId">
   <label>Date</label><input id="date" type="date">
   <label>Start time</label><input id="start" type="time" value="09:00">
@@ -207,10 +321,17 @@ small{color:#a8b4c7}
  </div>
 </section>
 
+<!-- SUMMARY -->
 <section id="summaryPage" class="hidden">
- <div class="topbar"><button class="home-button" onclick="showPage('homePage')"><svg><use href="#i-home"/></svg></button><div><h2>My Summary</h2><p>Your overall work statistics</p></div></div>
+ <div class="topbar">
+  <button class="home-button" onclick="showPage('homePage')"><svg><use href="#i-home"/></svg></button>
+  <div><h2>My Summary</h2><p>Your overall work statistics</p></div>
+ </div>
  <div class="card">
-  <div class="section-heading"><div class="icon-box"><svg class="icon"><use href="#i-chart"/></svg></div><h2>All-time Summary</h2></div>
+  <div class="section-heading">
+   <div class="icon-box"><svg class="icon"><use href="#i-chart"/></svg></div>
+   <h2>All-time Summary</h2>
+  </div>
   <div class="stats">
    <div class="stat"><div class="stat-top">Total hours</div><strong id="hours">0.00</strong></div>
    <div class="stat"><div class="stat-top">Gross earnings</div><strong id="earnings">£0.00</strong></div>
@@ -223,8 +344,12 @@ small{color:#a8b4c7}
  </div>
 </section>
 
+<!-- REPORTS -->
 <section id="reportsPage" class="hidden">
- <div class="topbar"><button class="home-button" onclick="showPage('homePage')"><svg><use href="#i-home"/></svg></button><div><h2>Reports & Statistics</h2><p>Analyse your working hours and pay</p></div></div>
+ <div class="topbar">
+  <button class="home-button" onclick="showPage('homePage')"><svg><use href="#i-home"/></svg></button>
+  <div><h2>Reports & Statistics</h2><p>Analyse your working hours and pay</p></div>
+ </div>
  <div class="card">
   <h3 class="report-heading">WEEKLY REPORT</h3>
   <label>Select week (Monday)</label><input id="reportWeek" type="date">
@@ -251,24 +376,41 @@ small{color:#a8b4c7}
  </div>
 </section>
 
+<!-- HISTORY -->
 <section id="historyPage" class="hidden">
- <div class="topbar"><button class="home-button" onclick="showPage('homePage')"><svg><use href="#i-home"/></svg></button><div><h2>Shift History</h2><p>View and manage saved shifts</p></div></div>
+ <div class="topbar">
+  <button class="home-button" onclick="showPage('homePage')"><svg><use href="#i-home"/></svg></button>
+  <div><h2>Shift History</h2><p>View and manage saved shifts</p></div>
+ </div>
  <div class="card">
-  <div class="section-heading"><div class="icon-box"><svg class="icon"><use href="#i-history"/></svg></div><h2>Saved Shifts</h2></div>
+  <div class="section-heading">
+   <div class="icon-box"><svg class="icon"><use href="#i-history"/></svg></div>
+   <h2>Saved Shifts</h2>
+  </div>
   <div id="history"></div>
   <button onclick="showPage('backupPage')" class="secondary"><svg><use href="#i-download"/></svg> BACKUP & RESTORE</button>
  </div>
 </section>
 
+<!-- BACKUP -->
 <section id="backupPage" class="hidden">
- <div class="topbar"><button class="home-button" onclick="showPage('homePage')"><svg><use href="#i-home"/></svg></button><div><h2>Backup & Restore</h2><p>Keep your work records safe</p></div></div>
+ <div class="topbar">
+  <button class="home-button" onclick="showPage('homePage')"><svg><use href="#i-home"/></svg></button>
+  <div><h2>Backup & Restore</h2><p>Keep your work records safe</p></div>
+ </div>
  <div class="card">
-  <div class="section-heading"><div class="icon-box"><svg class="icon"><use href="#i-download"/></svg></div><h2>Export your data</h2></div>
+  <div class="section-heading">
+   <div class="icon-box"><svg class="icon"><use href="#i-download"/></svg></div>
+   <h2>Export your data</h2>
+  </div>
   <p class="setting-note">Download a Cantor Hours backup containing your saved shifts and application settings. Keep this file somewhere safe.</p>
   <button onclick="backup()"><svg><use href="#i-download"/></svg> DOWNLOAD BACKUP</button>
  </div>
  <div class="card">
-  <div class="section-heading"><div class="icon-box"><svg class="icon"><use href="#i-file"/></svg></div><h2>Restore your data</h2></div>
+  <div class="section-heading">
+   <div class="icon-box"><svg class="icon"><use href="#i-file"/></svg></div>
+   <h2>Restore your data</h2>
+  </div>
   <p class="setting-note">Choose a previously exported Cantor Hours backup file. Restoring replaces the current records on this device.</p>
   <label>Select backup file</label><input id="restoreFile" type="file" accept=".json,application/json">
   <button onclick="restoreBackup()"><svg><use href="#i-save"/></svg> RESTORE BACKUP</button>
@@ -283,17 +425,24 @@ small{color:#a8b4c7}
  </div>
 </section>
 
+<!-- SETTINGS -->
 <section id="settingsPage" class="hidden">
- <div class="topbar"><button class="home-button" onclick="showPage('homePage')"><svg><use href="#i-home"/></svg></button><div><h2>Settings</h2><p>Personalise your work calculations</p></div></div>
+ <div class="topbar">
+  <button class="home-button" onclick="showPage('homePage')"><svg><use href="#i-home"/></svg></button>
+  <div><h2>Settings</h2><p>Personalise your work calculations</p></div>
+ </div>
  <div class="card">
-  <div class="section-heading"><div class="icon-box"><svg class="icon"><use href="#i-settings"/></svg></div><h2>Pay Settings</h2></div>
+  <div class="section-heading">
+   <div class="icon-box"><svg class="icon"><use href="#i-settings"/></svg></div>
+   <h2>Pay Settings</h2>
+  </div>
   <label>Default hourly rate (£)</label><input id="settingRate" type="number" min="0" step="0.01">
   <p class="setting-note">This rate is automatically filled in when you add a new shift. You can still change the rate for individual shifts.</p>
   <hr class="report-divider">
   <label>Weekly overtime threshold (hours)</label><input id="settingThreshold" type="number" min="0.01" step="0.01">
-  <p class="setting-note">Overtime starts after this many hours in one Monday-to-Sunday week. You can change the threshold whenever you need.</p>
+  <p class="setting-note">Overtime starts after this many hours in one Monday-to-Sunday week.</p>
   <label>Overtime pay multiplier</label><input id="settingMultiplier" type="number" min="0" step="0.1">
-  <p class="setting-note">Your selected multiplier is 1.0x. This means overtime is paid at your normal hourly rate. You can change it here if your employment terms change.</p>
+  <p class="setting-note">1.0x means overtime is paid at your normal hourly rate. Change this if your employment terms require a different multiplier.</p>
   <button onclick="saveSettings()"><svg><use href="#i-save"/></svg> SAVE SETTINGS</button>
  </div>
  <div class="card">
@@ -309,18 +458,47 @@ small{color:#a8b4c7}
 
 const STORAGE_KEY="myShifts";
 const SETTINGS_KEY="myWorkHoursSettings";
-const defaultSettings={rate:14.50,threshold:40,multiplier:1};
+
+const defaultSettings={
+ rate:14.50,
+ threshold:40,
+ multiplier:1
+};
 
 function loadSettings(){
  try{
   const saved=JSON.parse(localStorage.getItem(SETTINGS_KEY)||"{}");
-  return {...defaultSettings,...saved};
- }catch(e){return {...defaultSettings};}
+  const result={...defaultSettings,...saved};
+  return {
+   rate:Number(result.rate),
+   threshold:Number(result.threshold),
+   multiplier:Number(result.multiplier)
+  };
+ }catch(e){
+  return {...defaultSettings};
+ }
 }
+
 let settings=loadSettings();
 
 function saveSettingsData(){
  localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));
+}
+
+function localDate(d){
+ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+
+function validDate(d){
+ if(typeof d!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(d))return false;
+ const x=new Date(d+"T12:00:00");
+ return !isNaN(x.getTime())&&localDate(x)===d;
+}
+
+function validTime(t){
+ if(typeof t!=="string"||!/^\d{2}:\d{2}$/.test(t))return false;
+ const [h,m]=t.split(":").map(Number);
+ return h>=0&&h<=23&&m>=0&&m<=59;
 }
 
 function loadShifts(){
@@ -329,36 +507,34 @@ function loadShifts(){
   if(!Array.isArray(data))return [];
   return data.filter(s=>
    s&&validDate(s.date)&&validTime(s.start)&&validTime(s.end)&&
-   Number.isFinite(Number(s.br))&&Number.isFinite(Number(s.rate))
-  ).map(s=>({...s,id:s.id??(Date.now()+Math.random()),br:Number(s.br),rate:Number(s.rate)}));
+   Number.isFinite(Number(s.br))&&Number.isFinite(Number(s.rate))&&
+   Number(s.br)>=0&&Number(s.rate)>=0
+  ).map(s=>({
+   ...s,
+   id:s.id??(Date.now()+Math.random()),
+   br:Number(s.br),
+   rate:Number(s.rate)
+  }));
  }catch(e){
   alert("Saved shift data could not be read. Please restore a backup if you have one.");
   return [];
  }
 }
+
 let shifts=loadShifts();
 
-function localDate(d){
- return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-}
 function mondayOf(d){
  let x=new Date(d.getFullYear(),d.getMonth(),d.getDate());
  x.setDate(x.getDate()-(x.getDay()+6)%7);
  return x;
 }
-function validDate(d){
- if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return false;
- let x=new Date(d+"T12:00:00");
- return !isNaN(x.getTime())&&localDate(x)===d;
-}
-function validTime(t){
- if(!/^\d{2}:\d{2}$/.test(t))return false;
- let [h,m]=t.split(":").map(Number);
- return h>=0&&h<=23&&m>=0&&m<=59;
-}
+
 function formatDate(d){
- return new Date(d+"T12:00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+ return new Date(d+"T12:00:00").toLocaleDateString("en-GB",{
+  weekday:"short",day:"numeric",month:"short",year:"numeric"
+ });
 }
+
 function weekKey(date){
  return localDate(mondayOf(new Date(date+"T12:00:00")));
 }
@@ -374,7 +550,9 @@ document.getElementById("rate").value=settings.rate;
 
 function showPage(pageId){
  document.querySelectorAll("main > section").forEach(section=>section.classList.add("hidden"));
- document.getElementById(pageId).classList.remove("hidden");
+ const page=document.getElementById(pageId);
+ if(!page)return;
+ page.classList.remove("hidden");
  window.scrollTo({top:0,behavior:"instant"});
  if(pageId==="settingsPage")loadSettingsForm();
  if(pageId==="plannerPage")renderCalendar();
@@ -384,7 +562,9 @@ function showPage(pageId){
 function save(){
  localStorage.setItem(STORAGE_KEY,JSON.stringify(shifts));
  render();
- if(!document.getElementById("plannerPage").classList.contains("hidden"))renderCalendar();
+ if(!document.getElementById("plannerPage").classList.contains("hidden")){
+  renderCalendar();
+ }
 }
 
 function duration(start,end,br){
@@ -394,6 +574,7 @@ function duration(start,end,br){
  if(minutes<0)minutes+=1440;
  return minutes-Number(br);
 }
+
 function hours(s){
  return Math.max(0,duration(s.start,s.end,Number(s.br))/60);
 }
@@ -401,14 +582,17 @@ function hours(s){
 function calculateOvertime(list){
  const result={};
  const groups={};
+
  list.forEach(s=>{
   const key=weekKey(s.date);
   if(!groups[key])groups[key]=[];
   groups[key].push(s);
  });
+
  Object.keys(groups).forEach(key=>{
   let used=0;
   groups[key].sort((a,b)=>(a.date+" "+a.start).localeCompare(b.date+" "+b.start));
+
   groups[key].forEach(s=>{
    const h=hours(s);
    const regular=Math.min(h,Math.max(0,settings.threshold-used));
@@ -417,16 +601,20 @@ function calculateOvertime(list){
    result[s.id]={regular,overtime};
   });
  });
+
  return result;
 }
+
 function shiftPay(s,allocation){
  const h=hours(s);
  const parts=allocation||{regular:h,overtime:0};
  return parts.regular*Number(s.rate)+parts.overtime*Number(s.rate)*settings.multiplier;
 }
+
 function totals(list,allocationSource=list){
  const allocations=calculateOvertime(allocationSource);
  let totalHours=0,regular=0,overtime=0,pay=0;
+
  list.forEach(s=>{
   const h=hours(s);
   const a=allocations[s.id]||{regular:h,overtime:0};
@@ -435,7 +623,12 @@ function totals(list,allocationSource=list){
   overtime+=a.overtime;
   pay+=shiftPay(s,a);
  });
- return {totalHours,regular,overtime,pay,count:list.length,allocations};
+
+ return {
+  totalHours,regular,overtime,pay,
+  count:list.length,
+  allocations
+ };
 }
 
 function addShift(){
@@ -445,10 +638,13 @@ function addShift(){
  const end=document.getElementById("end").value;
  const brText=document.getElementById("break").value;
  const rateText=document.getElementById("rate").value;
- const br=Number(brText),rate=Number(rateText);
+ const br=Number(brText);
+ const rate=Number(rateText);
 
- if(!validDate(date)||!validTime(start)||!validTime(end)||brText===""||rateText===""||
-  !Number.isFinite(br)||!Number.isFinite(rate)||br<0||rate<0||duration(start,end,br)<=0){
+ if(!validDate(date)||!validTime(start)||!validTime(end)||
+  brText===""||rateText===""||
+  !Number.isFinite(br)||!Number.isFinite(rate)||
+  br<0||rate<0||duration(start,end,br)<=0){
   alert("Please complete all fields correctly.");
   return;
  }
@@ -457,10 +653,15 @@ function addShift(){
 
  if(idText!==""){
   const index=shifts.findIndex(s=>String(s.id)===idText);
-  if(index===-1){alert("Shift could not be found.");return;}
+  if(index===-1){
+   alert("Shift could not be found.");
+   return;
+  }
+
   if(shifts.some(s=>s.date===date&&String(s.id)!==idText)){
    if(!confirm("Another shift already exists on this date. Save anyway?"))return;
   }
+
   shifts[index]={...shifts[index],...shift};
   cancelEdit();
   save();
@@ -469,6 +670,7 @@ function addShift(){
   if(shifts.some(s=>s.date===date)){
    if(!confirm("A shift already exists on this date. Add another shift anyway?"))return;
   }
+
   shifts.push({...shift,id:Date.now()+Math.floor(Math.random()*1000)});
   save();
   alert("Shift saved!");
@@ -485,6 +687,7 @@ function openNewShiftForDate(date){
 function editShift(id){
  const s=shifts.find(x=>String(x.id)===String(id));
  if(!s)return;
+
  document.getElementById("editingId").value=s.id;
  document.getElementById("date").value=s.date;
  document.getElementById("start").value=s.start;
@@ -496,6 +699,7 @@ function editShift(id){
  document.getElementById("cancelEditButton").classList.remove("hidden");
  showPage("addPage");
 }
+
 function cancelEdit(){
  document.getElementById("editingId").value="";
  document.getElementById("shiftFormTitle").textContent="Add a Shift";
@@ -523,16 +727,32 @@ function changeMonth(offset){
 
 function openCalendarDate(date){
  const selected=shifts.filter(s=>s.date===date).sort((a,b)=>a.start.localeCompare(b.start));
- if(selected.length===0){openNewShiftForDate(date);return;}
- if(selected.length===1){editShift(selected[0].id);return;}
+
+ if(selected.length===0){
+  openNewShiftForDate(date);
+  return;
+ }
+
+ if(selected.length===1){
+  editShift(selected[0].id);
+  return;
+ }
+
  let message="There are "+selected.length+" shifts on this date:\n";
- selected.forEach((s,index)=>{message+=(index+1+". "+s.start+" - "+s.end+"\n");});
- message+="\nEnter the number of the shift you want to edit, or press Cancel to add another shift.";
+ selected.forEach((s,index)=>{
+  message+=(index+1+". "+s.start+" - "+s.end+"\n");
+ });
+ message+="\nEnter the number of the shift you want to edit. Cancel to return to the calendar.";
+
  const answer=prompt(message);
- if(answer===null){openNewShiftForDate(date);return;}
+ if(answer===null)return;
+
  const choice=Number(answer);
- if(Number.isInteger(choice)&&choice>=1&&choice<=selected.length)editShift(selected[choice-1].id);
- else alert("Please choose a valid shift number.");
+ if(Number.isInteger(choice)&&choice>=1&&choice<=selected.length){
+  editShift(selected[choice-1].id);
+ }else{
+  alert("Please choose a valid shift number.");
+ }
 }
 
 function renderCalendar(){
@@ -544,7 +764,9 @@ function renderCalendar(){
  const grid=document.getElementById("calendarGrid");
  if(!grid)return;
 
- document.getElementById("calendarMonth").textContent=calendarDate.toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+ document.getElementById("calendarMonth").textContent=
+  calendarDate.toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+
  grid.innerHTML="";
 
  ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach(d=>{
@@ -560,29 +782,37 @@ function renderCalendar(){
   grid.append(blank);
  }
 
- const monthShifts=shifts.filter(s=>s.date.startsWith(year+"-"+String(month+1).padStart(2,"0")));
+ const monthShifts=shifts.filter(s=>
+  s.date.startsWith(year+"-"+String(month+1).padStart(2,"0"))
+ );
+
  const monthTotals=totals(monthShifts,shifts);
  let workedDays=0;
 
  for(let day=1;day<=days;day++){
   const date=localDate(new Date(year,month,day));
   const selected=shifts.filter(s=>s.date===date).sort((a,b)=>a.start.localeCompare(b.start));
+
   const cell=document.createElement("div");
   cell.className="calendar-day";
+
   if(selected.length)cell.classList.add("worked");
   if(date===todayString)cell.classList.add("today");
+
   const number=document.createElement("strong");
   number.textContent=day;
   cell.append(number);
 
   if(selected.length){
    workedDays++;
+
    selected.slice(0,2).forEach(s=>{
     const time=document.createElement("span");
     time.className="shift-time";
     time.textContent=s.start+"–"+s.end;
     cell.append(time);
    });
+
    if(selected.length>2){
     const more=document.createElement("span");
     more.className="more-shifts";
@@ -595,24 +825,35 @@ function renderCalendar(){
    empty.textContent="—";
    cell.append(empty);
   }
-  cell.title=selected.length?selected.length+" shift(s): "+selected.map(s=>s.start+"–"+s.end).join(", "):"Tap to add a shift";
+
+  cell.title=selected.length?
+   selected.length+" shift(s): "+selected.map(s=>s.start+"–"+s.end).join(", "):
+   "Tap to add a shift";
+
   cell.addEventListener("click",()=>openCalendarDate(date));
   grid.append(cell);
  }
 
- document.getElementById("calendarHours").textContent=monthTotals.totalHours.toFixed(2)+" hours";
- document.getElementById("calendarTotal").textContent=workedDays+" days worked · "+monthShifts.length+" shifts · £"+monthTotals.pay.toFixed(2)+" estimated gross";
+ document.getElementById("calendarHours").textContent=
+  monthTotals.totalHours.toFixed(2)+" hours";
+
+ document.getElementById("calendarTotal").textContent=
+  workedDays+" days worked · "+monthShifts.length+
+  " shifts · £"+monthTotals.pay.toFixed(2)+" estimated gross";
 }
 
 function weeklyReport(){
  const value=document.getElementById("reportWeek").value;
  if(!validDate(value))return;
+
  const first=localDate(mondayOf(new Date(value+"T12:00:00")));
  const endDate=new Date(first+"T12:00:00");
  endDate.setDate(endDate.getDate()+7);
  const end=localDate(endDate);
+
  const selected=shifts.filter(s=>s.date>=first&&s.date<end);
  const t=totals(selected,shifts);
+
  setText("weeklyHours",t.totalHours.toFixed(2));
  setText("weeklyPay","£"+t.pay.toFixed(2));
  setText("weeklyCount",t.count);
@@ -620,17 +861,22 @@ function weeklyReport(){
  setText("weeklyOvertime",t.overtime.toFixed(2));
  setText("weeklyRegular",t.regular.toFixed(2));
 }
+
 function monthlyReport(){
  const month=document.getElementById("reportMonth").value;
  if(!/^\d{4}-\d{2}$/.test(month))return;
+
  const [year,monthNumber]=month.split("-").map(Number);
  const first=localDate(new Date(year,monthNumber-1,1));
  const last=localDate(new Date(year,monthNumber,1));
+
  const selected=shifts.filter(s=>s.date>=first&&s.date<last);
  const t=totals(selected,shifts);
+
  const firstWeek=mondayOf(new Date(year,monthNumber-1,1));
  const lastWeek=mondayOf(new Date(year,monthNumber,0));
  const weeks=Math.round((lastWeek-firstWeek)/(7*86400000))+1;
+
  setText("monthlyHours",t.totalHours.toFixed(2));
  setText("monthlyPay","£"+t.pay.toFixed(2));
  setText("monthlyCount",t.count);
@@ -638,11 +884,13 @@ function monthlyReport(){
  setText("monthlyOvertime",t.overtime.toFixed(2));
  setText("monthlyRegular",t.regular.toFixed(2));
 }
+
 document.getElementById("reportWeek").addEventListener("change",weeklyReport);
 document.getElementById("reportMonth").addEventListener("change",monthlyReport);
 
 function setText(id,value){
- document.getElementById(id).textContent=value;
+ const element=document.getElementById(id);
+ if(element)element.textContent=value;
 }
 
 function loadSettingsForm(){
@@ -650,59 +898,84 @@ function loadSettingsForm(){
  document.getElementById("settingThreshold").value=settings.threshold;
  document.getElementById("settingMultiplier").value=settings.multiplier;
 }
+
 function saveSettings(){
  const rateText=document.getElementById("settingRate").value;
  const thresholdText=document.getElementById("settingThreshold").value;
  const multiplierText=document.getElementById("settingMultiplier").value;
- const rate=Number(rateText),threshold=Number(thresholdText),multiplier=Number(multiplierText);
+
+ const rate=Number(rateText);
+ const threshold=Number(thresholdText);
+ const multiplier=Number(multiplierText);
+
  if(rateText===""||thresholdText===""||multiplierText===""||
-  !Number.isFinite(rate)||!Number.isFinite(threshold)||!Number.isFinite(multiplier)||
-  rate<0||threshold<=0||multiplier<0){
+  !Number.isFinite(rate)||!Number.isFinite(threshold)||
+  !Number.isFinite(multiplier)||rate<0||threshold<=0||multiplier<0){
   alert("Please enter valid settings.");
   return;
  }
+
  settings={rate,threshold,multiplier};
  saveSettingsData();
+
  document.getElementById("rate").value=settings.rate;
  render();
- if(!document.getElementById("plannerPage").classList.contains("hidden"))renderCalendar();
+
+ if(!document.getElementById("plannerPage").classList.contains("hidden")){
+  renderCalendar();
+ }
+
  alert("Settings saved successfully!");
 }
 
 function render(){
  const box=document.getElementById("history");
  box.innerHTML="";
+
  shifts.sort((a,b)=>(b.date+" "+b.start).localeCompare(a.date+" "+a.start));
+
  const all=totals(shifts);
 
  shifts.forEach(s=>{
   const h=hours(s);
   const allocation=all.allocations[s.id]||{regular:h,overtime:0};
   const pay=shiftPay(s,allocation);
+
   const row=document.createElement("div");
   row.className="entry";
+
   const info=document.createElement("div");
   const title=document.createElement("b");
   title.textContent=formatDate(s.date)+" · "+h.toFixed(2)+" hours";
+
   const detail=document.createElement("small");
-  detail.textContent=s.start+" - "+s.end+" · "+s.br+" min break · £"+pay.toFixed(2)+(allocation.overtime>0?" · "+allocation.overtime.toFixed(2)+" OT hours":"");
+  detail.textContent=
+   s.start+" - "+s.end+" · "+s.br+" min break · £"+pay.toFixed(2)+
+   (allocation.overtime>0?" · "+allocation.overtime.toFixed(2)+" OT hours":"");
+
   info.append(title,document.createElement("br"),detail);
+
   const actions=document.createElement("div");
   actions.className="actions";
+
   const edit=document.createElement("button");
   edit.className="edit";
   edit.innerHTML='<svg><use href="#i-edit"/></svg> EDIT';
   edit.onclick=()=>editShift(s.id);
+
   const del=document.createElement("button");
   del.className="delete";
   del.innerHTML='<svg><use href="#i-trash"/></svg> DELETE';
   del.onclick=()=>deleteShift(s.id);
+
   actions.append(edit,del);
   row.append(info,actions);
   box.append(row);
  });
 
- if(!shifts.length)box.innerHTML='<div class="empty-history"><svg><use href="#i-file"/></svg><div>No shifts recorded yet.</div></div>';
+ if(!shifts.length){
+  box.innerHTML='<div class="empty-history"><svg><use href="#i-file"/></svg><div>No shifts recorded yet.</div></div>';
+ }
 
  setText("hours",all.totalHours.toFixed(2));
  setText("earnings","£"+all.pay.toFixed(2));
@@ -710,61 +983,126 @@ function render(){
  setText("overtimeHours",all.overtime.toFixed(2));
  setText("regularHours",all.regular.toFixed(2));
  setText("averageHours",(all.count?all.totalHours/all.count:0).toFixed(2));
- setText("overtimeSummaryNote","Weekly overtime threshold: "+settings.threshold+" hours · Overtime multiplier: "+settings.multiplier.toFixed(2)+"x.");
+
+ setText("overtimeSummaryNote",
+  "Weekly overtime threshold: "+settings.threshold+
+  " hours · Overtime multiplier: "+settings.multiplier.toFixed(2)+"x."
+ );
+
  setText("backupCount",shifts.length);
+
  weeklyReport();
  monthlyReport();
 }
 
 function backup(){
- const data={app:"Cantor Hours",version:2,exportedAt:new Date().toISOString(),shifts:shifts,settings:settings};
- const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const data={
+  app:"Cantor Hours",
+  version:3,
+  exportedAt:new Date().toISOString(),
+  shifts:shifts,
+  settings:settings
+ };
+
+ const blob=new Blob([JSON.stringify(data,null,2)],{
+  type:"application/json"
+ });
+
  const url=URL.createObjectURL(blob);
  const a=document.createElement("a");
+
  a.href=url;
  a.download="cantor-hours-backup-"+todayString+".json";
+
  document.body.appendChild(a);
  a.click();
  a.remove();
+
  setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
 
 async function restoreBackup(){
  const fileInput=document.getElementById("restoreFile");
  const file=fileInput.files&&fileInput.files[0];
- if(!file){alert("Please select a backup file first.");return;}
+
+ if(!file){
+  alert("Please select a backup file first.");
+  return;
+ }
+
  try{
   const content=await file.text();
   const data=JSON.parse(content);
   const imported=Array.isArray(data)?data:data.shifts;
-  if(!Array.isArray(imported))throw new Error("Invalid backup format.");
+
+  if(!Array.isArray(imported)){
+   throw new Error("Invalid backup format.");
+  }
+
   const clean=imported.map((s,index)=>{
-   if(!s||!validDate(s.date)||!validTime(s.start)||!validTime(s.end))throw new Error("The backup contains an invalid shift.");
-   const br=Number(s.br),rate=Number(s.rate);
-   if(!Number.isFinite(br)||!Number.isFinite(rate)||br<0||rate<0||duration(s.start,s.end,br)<=0)throw new Error("The backup contains invalid hours or pay details.");
-   return {...s,id:s.id??(Date.now()+index),br,rate};
+   if(!s||!validDate(s.date)||!validTime(s.start)||!validTime(s.end)){
+    throw new Error("The backup contains an invalid shift.");
+   }
+
+   const br=Number(s.br);
+   const rate=Number(s.rate);
+
+   if(!Number.isFinite(br)||!Number.isFinite(rate)||
+    br<0||rate<0||duration(s.start,s.end,br)<=0){
+    throw new Error("The backup contains invalid hours or pay details.");
+   }
+
+   return {
+    ...s,
+    id:s.id??(Date.now()+index),
+    br,
+    rate
+   };
   });
-  if(!confirm("Restore "+clean.length+" shifts? This will replace the shifts currently saved on this device."))return;
-  shifts=clean;
+
+  let restoredSettings=settings;
+
   if(!Array.isArray(data)&&data.settings){
    const next={...defaultSettings,...data.settings};
-   if(Number.isFinite(Number(next.rate))&&Number(next.rate)>=0&&Number.isFinite(Number(next.threshold))&&Number(next.threshold)>0&&Number.isFinite(Number(next.multiplier))&&Number(next.multiplier)>=0){
-    settings={rate:Number(next.rate),threshold:Number(next.threshold),multiplier:Number(next.multiplier)};
-    saveSettingsData();
+   const rate=Number(next.rate);
+   const threshold=Number(next.threshold);
+   const multiplier=Number(next.multiplier);
+
+   if(Number.isFinite(rate)&&rate>=0&&
+    Number.isFinite(threshold)&&threshold>0&&
+    Number.isFinite(multiplier)&&multiplier>=0){
+    restoredSettings={rate,threshold,multiplier};
    }
   }
+
+  if(!confirm(
+   "Restore "+clean.length+
+   " shifts? This will replace the shifts currently saved on this device."
+  ))return;
+
+  shifts=clean;
+  settings=restoredSettings;
+
   localStorage.setItem(STORAGE_KEY,JSON.stringify(shifts));
+  saveSettingsData();
+
+  document.getElementById("rate").value=settings.rate;
   fileInput.value="";
+
   render();
   renderCalendar();
+
   alert("Backup restored successfully!");
+
  }catch(error){
   alert("Could not restore this file: "+error.message);
  }
 }
 
+/* INITIALISE APPLICATION */
 renderCalendar();
 render();
+
 </script>
 </body>
 </html>
