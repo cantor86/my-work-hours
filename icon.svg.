@@ -12,11 +12,11 @@
   <rect x="105" y="88" width="302" height="336" rx="34"
         fill="none" stroke="#FFFFFF" stroke-width="22"/>
 
-  <path d="M166 166h180" stroke="#FFFFFF" stroke-width="20"
-        stroke-linecap="round"/>
+  <path d="M166 166h180"
+        stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"/>
 
-  <path d="M166 218h66" stroke="#FFFFFF" stroke-width="16"
-        stroke-linecap="round"/>
+  <path d="M166 218h66"
+        stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"/>
 
   <circle cx="276" cy="292" r="78"
           fill="#064E35" stroke="#FFFFFF" stroke-width="20"/>
