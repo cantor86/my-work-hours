@@ -5,8 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1220">
+
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
 <title>Cantor Hours</title>
 
 <style>
@@ -28,8 +31,8 @@ svg.icon{width:27px;height:27px;stroke:white;fill:none;stroke-width:1.8;stroke-l
 .hidden{display:none!important}
 .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
 .brand{display:flex;align-items:center;gap:11px}
-.brand-icon{width:46px;height:46px;background:#176b45;border-radius:13px;display:flex;align-items:center;justify-content:center}
-.brand-icon svg{width:25px;height:25px}
+.brand-icon{width:46px;height:46px;background:linear-gradient(145deg,#239b65,#064e35);border-radius:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(35,155,101,.22)}
+.brand-icon svg{width:29px;height:29px}
 .subtitle{font-size:12px;color:#94a3b8;margin:3px 0}
 .home-intro{background:linear-gradient(135deg,#173d32,#151f30);border:1px solid #285b45;border-radius:18px;padding:20px;margin:20px 0 24px}
 .home-intro h2{font-size:20px;margin-bottom:7px}
@@ -113,6 +116,15 @@ small{color:#a8b4c7}
 <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1Z"/></symbol>
 <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+
+<!-- NEW CANTOR HOURS CALENDAR + CLOCK BRAND ICON -->
+<symbol id="i-brand" viewBox="0 0 24 24">
+ <rect x="3" y="3" width="18" height="18" rx="3"/>
+ <path d="M8 2v4M16 2v4M3 9h18"/>
+ <circle cx="14.5" cy="15" r="4.5" fill="#064e35" stroke="white"/>
+ <path d="M14.5 12.5v2.7l1.8 1.1"/>
+</symbol>
+
 <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 4 3 6-7"/></symbol>
 <symbol id="i-money" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9h.01M18 15h.01"/></symbol>
 <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
@@ -132,7 +144,7 @@ small{color:#a8b4c7}
 <section id="homePage">
  <div class="header">
   <div class="brand">
-   <div class="brand-icon"><svg class="icon"><use href="#i-clock"/></svg></div>
+   <div class="brand-icon"><svg class="icon"><use href="#i-brand"/></svg></div>
    <div><h1>Cantor Hours</h1><p class="subtitle">CANTOR APPS · WORK HOURS & PAY TRACKER</p></div>
   </div>
  </div>
