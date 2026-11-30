@@ -460,7 +460,7 @@ el.innerHTML=`<div class="panel"><h3>${dateObj(input.value+'-01').toLocaleDateSt
 
 document.getElementById('reportMonth').addEventListener('change',renderMonthly);
 
-/* PDF REPORT WITH BACK BUTTON */
+/* PDF REPORT WITH BACK BUTTON AND WEEKDAY COLUMN */
 
 function generatePDF(){
 
@@ -471,6 +471,7 @@ let label=dateObj(month+'-01').toLocaleDateString('en-GB',{month:'long',year:'nu
 
 let rows=arr.map(s=>`
 <tr>
+<td>${dateObj(s.date).toLocaleDateString('en-GB',{weekday:'long'})}</td>
 <td>${dateLabel(s.date,{day:'2-digit',month:'short',year:'numeric'})}</td>
 <td>${s.start} – ${s.end}</td>
 <td>${s.br||0} min</td>
@@ -616,23 +617,34 @@ margin:28px 0 10px;
 table{
 width:100%;
 border-collapse:collapse;
+table-layout:fixed;
 }
 
 th{
 text-align:left;
 background:#edf1f6;
 color:#536176;
-font-size:9px;
-letter-spacing:.7px;
+font-size:8px;
+letter-spacing:.4px;
 text-transform:uppercase;
-padding:11px 8px;
+padding:10px 5px;
+overflow-wrap:break-word;
 }
 
 td{
-padding:11px 8px;
+padding:10px 5px;
 border-bottom:1px solid #e4e9ef;
-font-size:10px;
+font-size:9px;
+overflow-wrap:break-word;
 }
+
+th:nth-child(1),td:nth-child(1){width:12%}
+th:nth-child(2),td:nth-child(2){width:14%}
+th:nth-child(3),td:nth-child(3){width:17%}
+th:nth-child(4),td:nth-child(4){width:10%}
+th:nth-child(5),td:nth-child(5){width:10%}
+th:nth-child(6),td:nth-child(6){width:17%}
+th:nth-child(7),td:nth-child(7){width:20%}
 
 .totals{
 display:flex;
@@ -686,7 +698,7 @@ body{padding:15px}
 .stats{gap:6px}
 .stat{padding:9px}
 .stat strong{font-size:16px}
-th,td{padding:8px 5px;font-size:9px}
+th,td{padding:7px 3px;font-size:8px}
 }
 
 @media print{
@@ -704,8 +716,6 @@ margin:15mm;
 </head>
 
 <body>
-
-<!-- BACK BUTTON - VISIBLE ON SCREEN, HIDDEN ON PRINT -->
 
 <div class="backToolbar screenOnly">
 <button class="backButton" onclick="returnToApp()">
@@ -742,6 +752,7 @@ ${arr.length?`
 <table>
 <thead>
 <tr>
+<th>Day</th>
 <th>Date</th>
 <th>Start / Finish</th>
 <th>Break</th>
