@@ -9,6 +9,7 @@
 <link rel="icon" href="icon-512.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Cantor Hours</title>
+
 <style>
 :root{--navy:#0b1220;--navy2:#111c30;--panel:#17243a;--line:#263750;--white:#f7f9fc;--muted:#9eacc1;--green:#39c58a;--blue:#5da9ff;--red:#ff7373;--shadow:0 12px 32px rgba(0,0,0,.2)}
 *{box-sizing:border-box}
@@ -80,12 +81,15 @@ td{color:#edf3fb}
 .notice{font-size:11px;color:#9fb0c6;line-height:1.5}
 .hidden{display:none!important}
 .footer{text-align:center;color:#72839b;font-size:10px;margin:26px 0 8px;letter-spacing:.5px}
+.report-type{margin-bottom:14px}
 @media(min-width:650px){.navgrid{grid-template-columns:repeat(3,1fr)}.hero h2{font-size:30px}.app{padding-top:26px}.day{min-height:75px;padding:9px}}
 @media(max-width:390px){.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:17px}.hero{padding:18px}.formgrid{gap:9px}}
 </style>
 </head>
+
 <body>
 <div class="app">
+
 <header class="topbar">
 <div class="brand">
 <div class="logo">CH</div>
@@ -110,7 +114,7 @@ td{color:#edf3fb}
 <button class="navcard" onclick="showSection('calendar')"><div class="ico">🗓️</div><strong>My Calendar</strong><span>View your monthly shifts</span></button>
 <button class="navcard" onclick="showSection('add')"><div class="ico">➕</div><strong>Add Shift</strong><span>Record a new shift</span></button>
 <button class="navcard" onclick="showSection('summary')"><div class="ico">📊</div><strong>My Summary</strong><span>All-time totals</span></button>
-<button class="navcard" onclick="showSection('reports')"><div class="ico">📈</div><strong>Reports & Statistics</strong><span>Monthly report and PDF</span></button>
+<button class="navcard" onclick="showSection('reports')"><div class="ico">📈</div><strong>Reports & Statistics</strong><span>Weekly and monthly reports & PDF</span></button>
 <button class="navcard" onclick="showSection('history')"><div class="ico">📋</div><strong>Shift History</strong><span>Edit or delete shifts</span></button>
 <button class="navcard" onclick="showSection('backup')"><div class="ico">💾</div><strong>Backup & Restore</strong><span>Keep a safe copy of your data</span></button>
 <button class="navcard" onclick="showSection('settings')"><div class="ico">⚙️</div><strong>Settings</strong><span>Pay rate and overtime</span></button>
@@ -159,11 +163,36 @@ td{color:#edf3fb}
 
 <section class="section" id="reports">
 <div class="section-head"><h2>Reports & Statistics</h2><button class="back" onclick="goHome()">← Home</button></div>
+
 <div class="panel">
-<div class="field"><label for="reportMonth">Select month</label><input type="month" id="reportMonth"></div>
-<div class="actions"><button class="btn" onclick="generatePDF()">Export Work Report PDF</button></div>
-<p class="notice">The PDF report opens the print screen. On iPhone, use the Share/Print options and choose Save to Files to keep it as a PDF.</p>
+
+<div class="field report-type">
+<label for="reportType">Select report type</label>
+<select id="reportType">
+<option value="monthly">Monthly Report</option>
+<option value="weekly">Weekly Report (Monday–Sunday)</option>
+</select>
 </div>
+
+<div class="field" id="monthField">
+<label for="reportMonth">Select month</label>
+<input type="month" id="reportMonth">
+</div>
+
+<div class="field hidden" id="weekField">
+<label for="reportWeekDate">Select a date within the week</label>
+<input type="date" id="reportWeekDate">
+</div>
+
+<div class="actions">
+<button class="btn" onclick="generatePDF()">Export Work Report PDF</button>
+</div>
+
+<p class="notice">
+Choose a monthly or weekly report. Weekly reports always run from Monday to Sunday. The PDF can be printed or saved.
+</p>
+</div>
+
 <div id="monthlyReport"></div>
 </section>
 
@@ -272,34 +301,56 @@ d.setDate(d.getDate()-day);
 return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
 
+function weekRange(date){
+const start=dateObj(weekStart(date));
+const end=new Date(start);
+end.setDate(start.getDate()+6);
+
+function format(d){
+return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+return {start:format(start),end:format(end)};
+}
+
 function calculateOvertime(arr){
 const groups={};
+
 sortShifts(arr).forEach(s=>{
 let k=weekStart(s.date);
 (groups[k]??=[]).push(s);
 });
+
 let result={};
+
 Object.values(groups).forEach(group=>{
 let used=0;
 group.forEach(s=>{
-let h=shiftHours(s),regular=Math.max(0,Math.min(h,settings.threshold-used)),ot=Math.max(0,h-regular);
+let h=shiftHours(s);
+let regular=Math.max(0,Math.min(h,settings.threshold-used));
+let ot=Math.max(0,h-regular);
 used+=h;
 result[s.id]={regular,overtime:ot};
 });
 });
+
 return result;
 }
 
 function totals(arr){
 const ot=calculateOvertime(arr);
 let hours=0,pay=0,regular=0,overtime=0;
+
 arr.forEach(s=>{
-let h=shiftHours(s),r=Number(s.rate??settings.rate),parts=ot[s.id]||{regular:h,overtime:0};
+let h=shiftHours(s),r=Number(s.rate??settings.rate);
+let parts=ot[s.id]||{regular:h,overtime:0};
+
 hours+=h;
 regular+=parts.regular;
 overtime+=parts.overtime;
 pay+=parts.regular*r+parts.overtime*r*settings.multiplier;
 });
+
 return {hours,pay,regular,overtime,shifts:arr.length};
 }
 
@@ -316,11 +367,13 @@ function showSection(id){
 document.getElementById('homeView').style.display='none';
 document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
 document.getElementById(id).classList.add('active');
+
 if(id==='calendar')renderCalendar();
 if(id==='reports')renderMonthly();
 if(id==='history')renderHistory();
 if(id==='summary')renderSummary();
 if(id==='settings')fillSettings();
+
 window.scrollTo(0,0);
 }
 
@@ -348,29 +401,39 @@ if(document.getElementById('summary').classList.contains('active'))renderSummary
 
 function renderCalendar(){
 const y=calendarCursor.getFullYear(),m=calendarCursor.getMonth(),first=new Date(y,m,1),last=new Date(y,m+1,0);
+
 document.getElementById('calendarMonth').textContent=first.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+
 const grid=document.getElementById('calendarGrid');
 grid.innerHTML='';
+
 ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(x=>{
 let e=document.createElement('div');
 e.className='dayname';
 e.textContent=x;
 grid.append(e);
 });
+
 let offset=(first.getDay()+6)%7;
+
 for(let i=0;i<offset;i++){
 let e=document.createElement('div');
 e.className='day dim';
 grid.append(e);
 }
+
 for(let d=1;d<=last.getDate();d++){
-let key=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,list=shifts.filter(s=>s.date===key),el=document.createElement('button');
+let key=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+let list=shifts.filter(s=>s.date===key);
+let el=document.createElement('button');
+
 el.type='button';
 el.className='day'+(list.length?' has':'')+(key===new Date().toISOString().slice(0,10)?' today':'');
 el.innerHTML=`<b>${d}</b>${list.length?`<em>${list.length} shift${list.length>1?'s':''} · ${shiftHours(list[0]).toFixed(1)}h${list.length>1?' +':''}</em>`:''}`;
 el.onclick=()=>selectCalendarDate(key);
 grid.append(el);
 }
+
 if(!selectedDate)selectedDate=`${y}-${String(m+1).padStart(2,'0')}-01`;
 selectCalendarDate(selectedDate);
 }
@@ -383,12 +446,23 @@ renderCalendar();
 
 function selectCalendarDate(key){
 selectedDate=key;
-let list=sortShifts(shifts.filter(s=>s.date===key)),box=document.getElementById('selectedDayShifts');
+let list=sortShifts(shifts.filter(s=>s.date===key));
+let box=document.getElementById('selectedDayShifts');
+
 if(!list.length){
 box.innerHTML=`<div class="empty">No shifts on ${dateLabel(key)}.</div><button class="btn" onclick="newShift('${key}')">＋ Add shift</button>`;
 return;
 }
-box.innerHTML=list.map(s=>`<div class="listitem"><div><strong>${s.start} – ${s.end}</strong><small>${(Number(s.br)||0)} min break · ${fmtHours(shiftHours(s))} · ${money(shiftHours(s)*Number(s.rate??settings.rate))}</small></div><button class="btn secondary" onclick="editShift('${s.id}')">Edit</button></div>`).join('')+`<button class="btn" onclick="newShift('${key}')">＋ Add another shift</button>`;
+
+box.innerHTML=list.map(s=>`
+<div class="listitem">
+<div>
+<strong>${s.start} – ${s.end}</strong>
+<small>${(Number(s.br)||0)} min break · ${fmtHours(shiftHours(s))} · ${money(shiftHours(s)*Number(s.rate??settings.rate))}</small>
+</div>
+<button class="btn secondary" onclick="editShift('${s.id}')">Edit</button>
+</div>
+`).join('')+`<button class="btn" onclick="newShift('${key}')">＋ Add another shift</button>`;
 }
 
 function newShift(date=''){
@@ -409,7 +483,9 @@ document.getElementById('saveShiftBtn').textContent='Save Shift';
 function editShift(id){
 let s=shifts.find(x=>String(x.id)===String(id));
 if(!s)return;
+
 showSection('add');
+
 document.getElementById('editId').value=s.id;
 document.getElementById('shiftDate').value=s.date;
 document.getElementById('shiftStart').value=s.start;
@@ -422,7 +498,9 @@ document.getElementById('saveShiftBtn').textContent='Update Shift';
 
 document.getElementById('shiftForm').addEventListener('submit',e=>{
 e.preventDefault();
+
 let id=document.getElementById('editId').value;
+
 let s={
 id:id||Date.now(),
 date:document.getElementById('shiftDate').value,
@@ -431,12 +509,15 @@ end:document.getElementById('shiftEnd').value,
 br:Number(document.getElementById('shiftBreak').value)||0,
 rate:Number(document.getElementById('shiftRate').value)
 };
+
 if(!s.date||!s.start||!s.end||s.rate<0||s.br<0){
 alert('Please check the shift details.');
 return;
 }
+
 if(id)shifts=shifts.map(x=>String(x.id)===String(id)?s:x);
 else shifts.push(s);
+
 save();
 resetShiftForm();
 goHome();
@@ -445,29 +526,131 @@ alert(id?'Shift updated.':'Shift saved.');
 
 function renderSummary(){
 let t=totals(shifts);
+
 document.getElementById('allHours').textContent=fmtHours(t.hours);
 document.getElementById('allShifts').textContent=t.shifts;
 document.getElementById('allPay').textContent=money(t.pay);
-document.getElementById('summaryDetails').innerHTML=`<p><b>Regular hours:</b> ${fmtHours(t.regular)}</p><p><b>Overtime hours:</b> ${fmtHours(t.overtime)}</p><p><b>Estimated gross earnings:</b> ${money(t.pay)}</p><p><b>Average shift length:</b> ${t.shifts?fmtHours(t.hours/t.shifts):'0.00h'}</p>`;
+
+document.getElementById('summaryDetails').innerHTML=`
+<p><b>Regular hours:</b> ${fmtHours(t.regular)}</p>
+<p><b>Overtime hours:</b> ${fmtHours(t.overtime)}</p>
+<p><b>Estimated gross earnings:</b> ${money(t.pay)}</p>
+<p><b>Average shift length:</b> ${t.shifts?fmtHours(t.hours/t.shifts):'0.00h'}</p>`;
+}
+
+/* WEEKLY AND MONTHLY REPORTS */
+
+function getReportData(){
+const type=document.getElementById('reportType').value;
+
+if(type==='weekly'){
+
+let selected=document.getElementById('reportWeekDate').value;
+
+if(!selected)selected=new Date().toISOString().slice(0,10);
+
+let range=weekRange(selected);
+
+return {
+type:'weekly',
+arr:sortShifts(shifts.filter(s=>s.date>=range.start&&s.date<=range.end)),
+label:`${dateLabel(range.start)} – ${dateLabel(range.end)}`,
+period:'Weekly work record · Monday to Sunday'
+};
+}
+
+let month=document.getElementById('reportMonth').value||currentMonth();
+
+return {
+type:'monthly',
+arr:monthShifts(month),
+label:dateObj(month+'-01').toLocaleDateString('en-GB',{month:'long',year:'numeric'}),
+period:'Monthly work record'
+};
 }
 
 function renderMonthly(){
-let input=document.getElementById('reportMonth');
-if(!input.value)input.value=currentMonth();
-let arr=monthShifts(input.value),t=totals(arr),el=document.getElementById('monthlyReport');
-el.innerHTML=`<div class="panel"><h3>${dateObj(input.value+'-01').toLocaleDateString('en-GB',{month:'long',year:'numeric'})} overview</h3><div class="stats"><div class="stat"><small>Shifts</small><strong>${t.shifts}</strong></div><div class="stat"><small>Hours</small><strong>${fmtHours(t.hours)}</strong></div><div class="stat"><small>Gross pay</small><strong>${money(t.pay)}</strong></div></div><p class="notice" style="margin-top:13px">Regular: ${fmtHours(t.regular)} · Overtime: ${fmtHours(t.overtime)} · Estimated gross earnings before deductions.</p></div><div class="panel"><h3>Daily work record</h3>${arr.length?`<div class="tablewrap"><table><thead><tr><th>Date</th><th>Time</th><th>Break</th><th>Hours</th><th>Rate</th><th>Pay</th></tr></thead><tbody>${arr.map(s=>`<tr><td>${dateLabel(s.date,{day:'2-digit',month:'short'})}</td><td>${s.start}–${s.end}</td><td>${s.br||0}m</td><td>${shiftHours(s).toFixed(2)}</td><td>${money(s.rate??settings.rate)}</td><td>${money(shiftHours(s)*Number(s.rate??settings.rate))}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No shifts recorded for this month.</div>'}</div>`;
+
+let type=document.getElementById('reportType').value;
+
+document.getElementById('monthField').classList.toggle('hidden',type==='weekly');
+document.getElementById('weekField').classList.toggle('hidden',type!=='weekly');
+
+if(type==='monthly'&&!document.getElementById('reportMonth').value){
+document.getElementById('reportMonth').value=currentMonth();
 }
 
-document.getElementById('reportMonth').addEventListener('change',renderMonthly);
+if(type==='weekly'&&!document.getElementById('reportWeekDate').value){
+document.getElementById('reportWeekDate').value=new Date().toISOString().slice(0,10);
+}
 
-/* PDF REPORT WITH BACK BUTTON AND WEEKDAY COLUMN */
+let data=getReportData();
+let arr=data.arr;
+let t=totals(arr);
+let el=document.getElementById('monthlyReport');
+
+el.innerHTML=`
+<div class="panel">
+<h3>${data.label} overview</h3>
+
+<div class="stats">
+<div class="stat"><small>Shifts</small><strong>${t.shifts}</strong></div>
+<div class="stat"><small>Hours</small><strong>${fmtHours(t.hours)}</strong></div>
+<div class="stat"><small>Gross pay</small><strong>${money(t.pay)}</strong></div>
+</div>
+
+<p class="notice" style="margin-top:13px">
+Regular: ${fmtHours(t.regular)} · Overtime: ${fmtHours(t.overtime)} · Estimated gross earnings before deductions.
+</p>
+</div>
+
+<div class="panel">
+<h3>Daily work record</h3>
+
+${arr.length?`
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Time</th>
+<th>Break</th>
+<th>Hours</th>
+<th>Rate</th>
+<th>Pay</th>
+</tr>
+</thead>
+<tbody>
+${arr.map(s=>`
+<tr>
+<td>${dateLabel(s.date,{day:'2-digit',month:'short'})}</td>
+<td>${s.start}–${s.end}</td>
+<td>${s.br||0}m</td>
+<td>${shiftHours(s).toFixed(2)}</td>
+<td>${money(s.rate??settings.rate)}</td>
+<td>${money(shiftHours(s)*Number(s.rate??settings.rate))}</td>
+</tr>
+`).join('')}
+</tbody>
+</table>
+</div>
+`:'<div class="empty">No shifts recorded for this period.</div>'}
+</div>`;
+}
+
+document.getElementById('reportType').addEventListener('change',renderMonthly);
+document.getElementById('reportMonth').addEventListener('change',renderMonthly);
+document.getElementById('reportWeekDate').addEventListener('change',renderMonthly);
+
+/* PDF REPORT WITH WEEKLY / MONTHLY EXPORT AND DIAGONAL WATERMARK */
 
 function generatePDF(){
 
-let month=document.getElementById('reportMonth').value||currentMonth();
-let arr=monthShifts(month);
+let data=getReportData();
+let arr=data.arr;
 let t=totals(arr);
-let label=dateObj(month+'-01').toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+let label=data.label;
+let period=data.period;
 
 let rows=arr.map(s=>`
 <tr>
@@ -481,7 +664,6 @@ let rows=arr.map(s=>`
 </tr>`).join('');
 
 let returnUrl=window.location.href;
-
 let w=window.open('','_blank');
 
 if(!w){
@@ -501,17 +683,42 @@ w.document.write(`<!doctype html>
 <style>
 *{box-sizing:border-box}
 
-body{
-font-family:Arial,sans-serif;
-color:#17243a;
+html,body{
 margin:0;
-padding:32px;
+padding:0;
 background:#fff;
 }
 
-.screenOnly{
-display:block;
+body{
+font-family:Arial,sans-serif;
+color:#17243a;
+padding:32px;
+position:relative;
 }
+
+/* DIAGONAL WATERMARK */
+
+.watermark{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) rotate(-45deg);
+font-size:65px;
+font-weight:900;
+letter-spacing:9px;
+color:#aab4c2;
+opacity:.10;
+white-space:nowrap;
+pointer-events:none;
+z-index:0;
+}
+
+.pageContent{
+position:relative;
+z-index:1;
+}
+
+.screenOnly{display:block}
 
 .backToolbar{
 display:flex;
@@ -539,9 +746,7 @@ font-weight:bold;
 cursor:pointer;
 }
 
-.backButton:active{
-opacity:.75;
-}
+.backButton:active{opacity:.75}
 
 .backText{
 font-size:11px;
@@ -590,6 +795,7 @@ margin:22px 0;
 border:1px solid #dce3ec;
 border-radius:8px;
 padding:14px;
+background:rgba(255,255,255,.85);
 }
 
 .stat small{
@@ -702,20 +908,44 @@ th,td{padding:7px 3px;font-size:8px}
 }
 
 @media print{
+
 body{padding:0}
+
 .screenOnly{display:none!important}
-.header{print-color-adjust:exact;-webkit-print-color-adjust:exact}
-.stat,th,.header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+.header{
+print-color-adjust:exact;
+-webkit-print-color-adjust:exact;
 }
+
+.stat,th{
+-webkit-print-color-adjust:exact;
+print-color-adjust:exact;
+}
+
+.watermark{
+opacity:.10;
+-webkit-print-color-adjust:exact;
+print-color-adjust:exact;
+}
+
+}
+
+/* A4 PAGE */
 
 @page{
 size:A4;
 margin:15mm;
 }
+
 </style>
 </head>
 
 <body>
+
+<div class="watermark">CANTOR HOURS</div>
+
+<div class="pageContent">
 
 <div class="backToolbar screenOnly">
 <button class="backButton" onclick="returnToApp()">
@@ -728,22 +958,28 @@ margin:15mm;
 <div class="brand">CANTOR HOURS</div>
 <h1>${label}</h1>
 <div class="sub">PERSONAL WORKING HOURS STATEMENT</div>
-<div class="meta">Monthly work record · Generated ${new Date().toLocaleDateString('en-GB')}</div>
+<div class="meta">
+${period} · Generated ${new Date().toLocaleDateString('en-GB')}
+</div>
 </div>
 
 <div class="stats">
+
 <div class="stat">
 <small>Total shifts</small>
 <strong>${t.shifts}</strong>
 </div>
+
 <div class="stat">
 <small>Total hours worked</small>
 <strong>${t.hours.toFixed(2)} h</strong>
 </div>
+
 <div class="stat">
 <small>Estimated gross earnings</small>
 <strong>${money(t.pay)}</strong>
 </div>
+
 </div>
 
 <div class="section">DAILY WORK RECORD</div>
@@ -763,46 +999,47 @@ ${arr.length?`
 </thead>
 <tbody>${rows}</tbody>
 </table>
-`:'<div class="empty">No shifts recorded for this month.</div>'}
+`:'<div class="empty">No shifts recorded for this period.</div>'}
 
 <div class="totals">
 <div class="totalbox">
+
 <div class="totalrow">
 <span>Regular hours</span>
 <b>${t.regular.toFixed(2)} h</b>
 </div>
+
 <div class="totalrow">
 <span>Overtime hours</span>
 <b>${t.overtime.toFixed(2)} h</b>
 </div>
+
 <div class="totalrow grand">
 <span>Total gross earnings</span>
 <span>${money(t.pay)}</span>
 </div>
+
 </div>
 </div>
 
 <div class="footer">
 <span>CANTOR HOURS · PERSONAL WORK RECORD</span>
-<span>Page 1</span>
+<span>Work report</span>
+</div>
+
 </div>
 
 <script>
 
 function returnToApp(){
 const appUrl=${JSON.stringify(returnUrl)};
-
-try{
-window.location.replace(appUrl);
-}catch(e){
 window.location.href=appUrl;
-}
 }
 
 window.onload=()=>{
 setTimeout(()=>{
 window.print();
-},350);
+},500);
 };
 
 <\/script>
@@ -811,8 +1048,9 @@ window.print();
 </html>`);
 
 w.document.close();
-
 }
+
+/* SHIFT HISTORY */
 
 function renderHistory(){
 let filter=document.getElementById('historyFilter').value;
@@ -824,7 +1062,17 @@ box.innerHTML='<div class="empty">No shifts found.</div>';
 return;
 }
 
-box.innerHTML=arr.map(s=>`<div class="listitem"><div><strong>${dateLabel(s.date)} · ${s.start}–${s.end}</strong><small>${fmtHours(shiftHours(s))} · ${s.br||0} min break · ${money(shiftHours(s)*Number(s.rate??settings.rate))}</small></div><div style="display:flex;gap:6px"><button class="btn secondary" onclick="editShift('${s.id}')">Edit</button><button class="btn danger" onclick="deleteShift('${s.id}')">Delete</button></div></div>`).join('');
+box.innerHTML=arr.map(s=>`
+<div class="listitem">
+<div>
+<strong>${dateLabel(s.date)} · ${s.start}–${s.end}</strong>
+<small>${fmtHours(shiftHours(s))} · ${s.br||0} min break · ${money(shiftHours(s)*Number(s.rate??settings.rate))}</small>
+</div>
+<div style="display:flex;gap:6px">
+<button class="btn secondary" onclick="editShift('${s.id}')">Edit</button>
+<button class="btn danger" onclick="deleteShift('${s.id}')">Delete</button>
+</div>
+</div>`).join('');
 }
 
 document.getElementById('historyFilter').addEventListener('change',renderHistory);
@@ -836,13 +1084,24 @@ save();
 renderHistory();
 }
 
+/* BACKUP AND RESTORE */
+
 function backup(){
-let data={app:'Cantor Hours',version:3,exportedAt:new Date().toISOString(),shifts,settings};
+let data={
+app:'Cantor Hours',
+version:3,
+exportedAt:new Date().toISOString(),
+shifts,
+settings
+};
+
 let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
 let url=URL.createObjectURL(blob);
 let a=document.createElement('a');
+
 a.href=url;
 a.download=`cantor-hours-backup-${new Date().toISOString().slice(0,10)}.json`;
+
 document.body.appendChild(a);
 a.click();
 a.remove();
@@ -893,6 +1152,8 @@ alert('This file is not a valid Cantor Hours backup.');
 reader.readAsText(file);
 }
 
+/* SETTINGS */
+
 function fillSettings(){
 document.getElementById('defaultRate').value=settings.rate;
 document.getElementById('overtimeThreshold').value=settings.threshold;
@@ -913,11 +1174,20 @@ renderAll();
 alert('Settings saved.');
 });
 
-document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+/* INITIALISATION */
+
+document.getElementById('todayLabel').textContent=
+new Date().toLocaleDateString('en-GB',{
+weekday:'short',
+day:'numeric',
+month:'short',
+year:'numeric'
+});
 
 document.getElementById('shiftDate').value=new Date().toISOString().slice(0,10);
 document.getElementById('shiftRate').value=settings.rate;
 document.getElementById('reportMonth').value=currentMonth();
+document.getElementById('reportWeekDate').value=new Date().toISOString().slice(0,10);
 
 renderAll();
 
