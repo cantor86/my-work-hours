@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#F3F7FA">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-512.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -12,22 +12,24 @@
 
 <style>
 :root{
---navy:#0b1220;
---navy2:#111c30;
---panel:#17243a;
---line:#263750;
---white:#f7f9fc;
---muted:#9eacc1;
---green:#39c58a;
---blue:#5da9ff;
---red:#ff7373;
---shadow:0 12px 32px rgba(0,0,0,.2);
+--navy:#17324D;
+--navy2:#294967;
+--panel:#FFFFFF;
+--line:#DCE6EF;
+--white:#17324D;
+--muted:#718096;
+--green:#A9D5F5;
+--blue:#65A9DC;
+--red:#D85B68;
+--shadow:0 8px 24px rgba(35,65,95,.08);
+--background:#F3F7FA;
+--sky:#A9D5F5;
 }
 *{box-sizing:border-box}
-html{background:var(--navy);scroll-behavior:smooth}
+html{background:var(--background);scroll-behavior:smooth}
 body{
 margin:0;
-background:linear-gradient(180deg,#0b1220,#101a2b 60%,#0b1220);
+background:linear-gradient(180deg,#F3F7FA,#EAF3F9 60%,#F3F7FA);
 color:var(--white);
 font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
 min-height:100vh;
@@ -40,96 +42,101 @@ button{cursor:pointer}
 .brand{display:flex;align-items:center;gap:12px}
 .logo{
 width:44px;height:44px;border-radius:14px;
-background:linear-gradient(145deg,#203655,#101a2a);
-border:1px solid #314762;display:grid;place-items:center;
-font-weight:900;color:#fff;letter-spacing:-1px
+background:linear-gradient(145deg,#A9D5F5,#75B8E8);
+border:1px solid #91C6ED;display:grid;place-items:center;
+font-weight:900;color:#17324D;letter-spacing:-1px;
+box-shadow:0 4px 12px rgba(80,150,205,.15)
 }
 .brand h1{font-size:21px;margin:0;letter-spacing:.3px}
 .brand p{margin:3px 0 0;color:var(--muted);font-size:11px;letter-spacing:2px;text-transform:uppercase}
 .top-date{font-size:12px;color:var(--muted);text-align:right}
 .hero{
 padding:23px;border-radius:22px;
-background:linear-gradient(135deg,#1b2c46,#111d31);
-border:1px solid #2a3d59;box-shadow:var(--shadow);margin-bottom:18px
+background:linear-gradient(135deg,#A9D5F5,#D7ECFA);
+border:1px solid #B7DCF5;box-shadow:var(--shadow);margin-bottom:18px
 }
-.eyebrow{font-size:10px;letter-spacing:2px;color:#a8bad1;text-transform:uppercase}
-.hero h2{font-size:26px;margin:8px 0 6px}
-.hero p{margin:0;color:#b8c5d7;font-size:13px;line-height:1.5}
+.eyebrow{font-size:10px;letter-spacing:2px;color:#426786;text-transform:uppercase}
+.hero h2{font-size:26px;margin:8px 0 6px;color:#17324D}
+.hero p{margin:0;color:#42617D;font-size:13px;line-height:1.5}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
-.stat{padding:13px;border:1px solid #31445f;border-radius:15px;background:#0e192a80;min-width:0}
-.stat small{display:block;color:#a9b7cb;font-size:10px;text-transform:uppercase;letter-spacing:1px}
-.stat strong{display:block;font-size:20px;margin-top:7px;overflow-wrap:anywhere}
+.stat{padding:13px;border:1px solid #DCE6EF;border-radius:15px;background:#FFFFFF;min-width:0}
+.stat small{display:block;color:#718096;font-size:10px;text-transform:uppercase;letter-spacing:1px}
+.stat strong{display:block;font-size:20px;margin-top:7px;overflow-wrap:anywhere;color:#17324D}
 .navgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:16px 0 20px}
 .navcard{
-border:1px solid var(--line);background:#142137;border-radius:17px;
-padding:16px;text-align:left;color:var(--white);min-height:94px;transition:.15s
+border:1px solid var(--line);background:#FFFFFF;border-radius:17px;
+padding:16px;text-align:left;color:var(--white);min-height:94px;
+transition:.15s;box-shadow:0 3px 12px rgba(35,65,95,.04)
 }
-.navcard:active{transform:scale(.985)}
+.navcard:active{transform:scale(.985);background:#F0F8FD}
 .navcard .ico{font-size:22px;margin-bottom:10px}
-.navcard strong{display:block;font-size:14px}
+.navcard strong{display:block;font-size:14px;color:#17324D}
 .navcard span{display:block;color:var(--muted);font-size:11px;margin-top:4px}
 .section{display:none}
 .section.active{display:block}
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 14px}
-.section-head h2{font-size:21px;margin:0}
-.back{border:1px solid var(--line);background:#142137;color:#dce6f4;border-radius:11px;padding:9px 12px;font-size:12px}
+.section-head h2{font-size:21px;margin:0;color:#17324D}
+.back{border:1px solid #C9DCEB;background:#FFFFFF;color:#294967;border-radius:11px;padding:9px 12px;font-size:12px}
 .panel{
-background:#142137;border:1px solid var(--line);
-border-radius:18px;padding:16px;margin-bottom:13px;box-shadow:var(--shadow)
+background:#FFFFFF;border:1px solid var(--line);
+border-radius:18px;padding:16px;margin-bottom:13px;
+box-shadow:var(--shadow)
 }
-.panel h3{font-size:14px;margin:0 0 14px}
+.panel h3{font-size:14px;margin:0 0 14px;color:#17324D}
 .muted{color:var(--muted)}
 .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.field label{display:block;color:#aab9ce;font-size:11px;margin:0 0 6px}
+.field label{display:block;color:#62788E;font-size:11px;margin:0 0 6px}
 .field input,.field select{
-width:100%;background:#0c1728;color:#fff;border:1px solid #30445f;
+width:100%;background:#F7FAFC;color:#17324D;border:1px solid #D4E1EB;
 border-radius:11px;padding:12px;outline:none;min-height:44px
 }
-.field input:focus,.field select:focus{border-color:var(--blue)}
+.field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(101,169,220,.15)}
 .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
 .btn{
 border:0;border-radius:11px;padding:12px 15px;font-weight:700;
-font-size:12px;background:var(--green);color:#07170f
+font-size:12px;background:#A9D5F5;color:#17324D;
+border:1px solid #91C6ED
 }
-.btn.secondary{background:#263a56;color:#e7eef8;border:1px solid #3b5272}
-.btn.danger{background:#512c38;color:#ffdce1;border:1px solid #78404c}
+.btn:active{background:#8FC6ED}
+.btn.secondary{background:#EDF5FA;color:#294967;border:1px solid #C9DCEB}
+.btn.danger{background:#FFF0F1;color:#B93F50;border:1px solid #F0C7CC}
 .btn.full{width:100%}
 .tablewrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:540px}
-th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #2a3b54;font-size:12px;white-space:nowrap}
-th{font-size:10px;color:#a9b9ce;text-transform:uppercase;letter-spacing:1px}
-td{color:#edf3fb}
-.pill{display:inline-block;border-radius:99px;padding:5px 8px;background:#203652;color:#b9d8ff;font-size:10px}
+th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #E5EDF3;font-size:12px;white-space:nowrap}
+th{font-size:10px;color:#718096;text-transform:uppercase;letter-spacing:1px}
+td{color:#294967}
+.pill{display:inline-block;border-radius:99px;padding:5px 8px;background:#E5F3FC;color:#426F94;font-size:10px}
 .monthbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.monthbar button{background:#20334e;color:#fff;border:1px solid #38506f;border-radius:10px;padding:8px 12px}
-.monthbar strong{font-size:15px;text-align:center}
+.monthbar button{background:#E5F3FC;color:#294967;border:1px solid #C9DCEB;border-radius:10px;padding:8px 12px}
+.monthbar strong{font-size:15px;text-align:center;color:#17324D}
 .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:13px}
-.dayname{text-align:center;color:#8fa2bc;font-size:10px;padding:5px 0}
+.dayname{text-align:center;color:#718096;font-size:10px;padding:5px 0}
 .day{
-min-height:58px;border:1px solid #2b3d56;border-radius:10px;
-background:#0e192a;padding:6px 4px;font-size:11px;
-position:relative;color:white;width:100%;text-align:left
+min-height:58px;border:1px solid #E0E9F0;border-radius:10px;
+background:#F8FBFD;padding:6px 4px;font-size:11px;
+position:relative;color:#294967;width:100%;text-align:left
 }
 .day.dim{opacity:.3}
-.day.today{border-color:var(--green)}
-.day.has{background:#142c37;border-color:#28765b}
+.day.today{border:2px solid #65A9DC;background:#EDF7FD}
+.day.has{background:#DCEFFD;border-color:#A9D5F5}
 .day b{font-size:11px}
-.day em{display:block;color:#6ee0ae;font-size:9px;font-style:normal;margin-top:6px;overflow:hidden}
-.listitem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #293b53}
+.day em{display:block;color:#477DA6;font-size:9px;font-style:normal;margin-top:6px;overflow:hidden}
+.listitem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #E5EDF3}
 .listitem:last-child{border-bottom:0}
-.listitem strong{font-size:13px}
+.listitem strong{font-size:13px;color:#17324D}
 .listitem small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
-.amount{font-weight:800;color:#6ee0ae;white-space:nowrap}
+.amount{font-weight:800;color:#477DA6;white-space:nowrap}
 .empty{text-align:center;color:var(--muted);padding:22px 8px;font-size:13px}
-.notice{font-size:11px;color:#9fb0c6;line-height:1.6}
+.notice{font-size:11px;color:#718096;line-height:1.6}
 .hidden{display:none!important}
-.footer{text-align:center;color:#72839b;font-size:10px;margin:26px 0 8px;letter-spacing:.5px}
+.footer{text-align:center;color:#8798A8;font-size:10px;margin:26px 0 8px;letter-spacing:.5px}
 .report-type{margin-bottom:14px}
 .chart-wrap{position:relative;width:100%;height:240px;margin-top:10px}
 .chart-wrap canvas{width:100%;height:100%;display:block}
 .chart-legend{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin-top:8px}
 .legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
-.setting-note{padding:12px;border-radius:12px;background:#0e192a;border:1px solid #2b3d56;margin-top:12px}
+.setting-note{padding:12px;border-radius:12px;background:#F1F8FC;border:1px solid #DCEAF4;margin-top:12px}
 @media(min-width:650px){
 .navgrid{grid-template-columns:repeat(3,1fr)}
 .hero h2{font-size:30px}
@@ -339,8 +346,6 @@ position:relative;color:white;width:100%;text-align:left
 <script>
 'use strict';
 
-/* STORAGE AND APPLICATION STATE */
-
 const SHIFT_KEY='myShifts';
 const SETTINGS_KEY='myWorkHoursSettings';
 const AUTO_BACKUP_KEY='cantorHoursAutomaticBackup';
@@ -376,22 +381,14 @@ function loadSettings(){
 }
 
 function backupPayload(){
- return {
-  app:'Cantor Hours',
-  version:APP_VERSION,
-  exportedAt:new Date().toISOString(),
-  shifts:shifts,
-  settings:settings
- };
+ return {app:'Cantor Hours',version:APP_VERSION,exportedAt:new Date().toISOString(),shifts:shifts,settings:settings};
 }
 
 function saveAutoBackup(){
  try{
   localStorage.setItem(AUTO_BACKUP_KEY,JSON.stringify(backupPayload()));
   updateAutoBackupStatus();
- }catch(e){
-  console.warn('Automatic backup could not be saved:',e);
- }
+ }catch(e){console.warn('Automatic backup could not be saved:',e);}
 }
 
 function save(){
@@ -406,12 +403,8 @@ function updateAutoBackupStatus(){
  if(!el)return;
  try{
   const data=JSON.parse(localStorage.getItem(AUTO_BACKUP_KEY)||'null');
-  el.textContent=data?.exportedAt
-   ?'Last saved: '+new Date(data.exportedAt).toLocaleString('en-GB')
-   :'No automatic backup yet';
- }catch(e){
-  el.textContent='Backup status unavailable';
- }
+  el.textContent=data?.exportedAt?'Last saved: '+new Date(data.exportedAt).toLocaleString('en-GB'):'No automatic backup yet';
+ }catch(e){el.textContent='Backup status unavailable';}
 }
 
 /* CURRENCY */
@@ -424,14 +417,10 @@ function money(n){
  const value=Number(n)||0;
  try{
   return new Intl.NumberFormat('en-GB',{
-   style:'currency',
-   currency:settings.currency,
-   minimumFractionDigits:2,
-   maximumFractionDigits:2
+   style:'currency',currency:settings.currency,
+   minimumFractionDigits:2,maximumFractionDigits:2
   }).format(value);
- }catch(e){
-  return currencySymbol()+value.toFixed(2);
- }
+ }catch(e){return currencySymbol()+value.toFixed(2);}
 }
 
 function updateCurrencyLabels(){
@@ -456,9 +445,7 @@ function dateLabel(s,opts={day:'2-digit',month:'short',year:'numeric'}){
 }
 
 function escapeHTML(value){
- return String(value??'').replace(/[&<>"']/g,c=>({
-  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- }[c]));
+ return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
 function duration(start,end,br=0){
@@ -470,14 +457,10 @@ function duration(start,end,br=0){
  return Math.max(0,(b-a-(Number(br)||0))/60);
 }
 
-function shiftHours(s){
- return duration(s.start,s.end,s.br);
-}
+function shiftHours(s){return duration(s.start,s.end,s.br);}
 
 function sortShifts(arr){
- return [...arr].sort((a,b)=>
-  a.date.localeCompare(b.date)||a.start.localeCompare(b.start)
- );
+ return [...arr].sort((a,b)=>a.date.localeCompare(b.date)||a.start.localeCompare(b.start));
 }
 
 function currentMonth(){
@@ -485,9 +468,7 @@ function currentMonth(){
  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
 }
 
-function monthShifts(month){
- return sortShifts(shifts.filter(s=>s.date.startsWith(month)));
-}
+function monthShifts(month){return sortShifts(shifts.filter(s=>s.date.startsWith(month)));}
 
 function weekStart(date){
  const d=dateObj(date);
@@ -511,9 +492,7 @@ function calculateOvertime(arr){
   const key=weekStart(s.date);
   (groups[key]??=[]).push(s);
  });
-
  const result={};
-
  Object.values(groups).forEach(group=>{
   let used=0;
   group.forEach(s=>{
@@ -537,19 +516,13 @@ function shiftPay(s,parts=null){
 function totals(arr){
  const overtime=calculateOvertime(arr);
  let hours=0,pay=0,regular=0,extra=0;
-
  arr.forEach(s=>{
   const h=shiftHours(s);
   const parts=overtime[s.id]||{regular:h,overtime:0};
-  hours+=h;
-  regular+=parts.regular;
-  extra+=parts.overtime;
+  hours+=h;regular+=parts.regular;extra+=parts.overtime;
   pay+=shiftPay(s,parts);
  });
-
- return {
-  hours,pay,regular,overtime:extra,shifts:arr.length
- };
+ return {hours,pay,regular,overtime:extra,shifts:arr.length};
 }
 
 /* NAVIGATION */
@@ -558,14 +531,12 @@ function showSection(id){
  document.getElementById('homeView').style.display='none';
  document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
  document.getElementById(id).classList.add('active');
-
  if(id==='calendar')renderCalendar();
  if(id==='reports')renderReports();
  if(id==='history')renderHistory();
  if(id==='summary')renderSummary();
  if(id==='settings')fillSettings();
  if(id==='backup')updateAutoBackupStatus();
-
  window.scrollTo(0,0);
 }
 
@@ -599,27 +570,17 @@ function renderCalendar(){
  const m=calendarCursor.getMonth();
  const first=new Date(y,m,1);
  const last=new Date(y,m+1,0);
-
- document.getElementById('calendarMonth').textContent=
-  first.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
-
+ document.getElementById('calendarMonth').textContent=first.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
  const grid=document.getElementById('calendarGrid');
  grid.innerHTML='';
-
  ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(x=>{
   const e=document.createElement('div');
-  e.className='dayname';
-  e.textContent=x;
-  grid.append(e);
+  e.className='dayname';e.textContent=x;grid.append(e);
  });
-
  const offset=(first.getDay()+6)%7;
  for(let i=0;i<offset;i++){
-  const e=document.createElement('div');
-  e.className='day dim';
-  grid.append(e);
+  const e=document.createElement('div');e.className='day dim';grid.append(e);
  }
-
  for(let d=1;d<=last.getDate();d++){
   const key=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
   const list=shifts.filter(s=>s.date===key);
@@ -630,7 +591,6 @@ function renderCalendar(){
   el.onclick=()=>selectCalendarDate(key);
   grid.append(el);
  }
-
  if(!selectedDate)selectedDate=localDateString(new Date(y,m,1));
  selectCalendarDate(selectedDate);
 }
@@ -645,12 +605,10 @@ function selectCalendarDate(key){
  selectedDate=key;
  const list=sortShifts(shifts.filter(s=>s.date===key));
  const box=document.getElementById('selectedDayShifts');
-
  if(!list.length){
   box.innerHTML=`<div class="empty">No shifts on ${dateLabel(key)}.</div><button class="btn" onclick="newShift('${key}')">＋ Add shift</button>`;
   return;
  }
-
  box.innerHTML=list.map(s=>`
   <div class="listitem">
    <div>
@@ -682,7 +640,6 @@ function resetShiftForm(){
 function editShift(id){
  const s=shifts.find(x=>String(x.id)===String(id));
  if(!s)return;
-
  showSection('add');
  document.getElementById('editId').value=s.id;
  document.getElementById('shiftDate').value=s.date;
@@ -696,7 +653,6 @@ function editShift(id){
 
 document.getElementById('shiftForm').addEventListener('submit',e=>{
  e.preventDefault();
-
  const id=document.getElementById('editId').value;
  const s={
   id:id||String(Date.now()),
@@ -706,18 +662,12 @@ document.getElementById('shiftForm').addEventListener('submit',e=>{
   br:Number(document.getElementById('shiftBreak').value)||0,
   rate:Number(document.getElementById('shiftRate').value)
  };
-
  if(!s.date||!s.start||!s.end||!Number.isFinite(s.rate)||s.rate<0||s.br<0){
-  alert('Please check the shift details.');
-  return;
+  alert('Please check the shift details.');return;
  }
-
  if(id)shifts=shifts.map(x=>String(x.id)===String(id)?s:x);
  else shifts.push(s);
-
- save();
- resetShiftForm();
- goHome();
+ save();resetShiftForm();goHome();
  alert(id?'Shift updated.':'Shift saved.');
 });
 
@@ -728,7 +678,6 @@ function renderSummary(){
  document.getElementById('allHours').textContent=fmtHours(t.hours);
  document.getElementById('allShifts').textContent=t.shifts;
  document.getElementById('allPay').textContent=money(t.pay);
-
  document.getElementById('summaryDetails').innerHTML=`
   <p><b>Regular hours:</b> ${fmtHours(t.regular)}</p>
   <p><b>Overtime hours:</b> ${fmtHours(t.overtime)}</p>
@@ -741,7 +690,6 @@ function renderSummary(){
 
 function getReportData(){
  const type=document.getElementById('reportType').value;
-
  if(type==='weekly'){
   const selected=document.getElementById('reportWeekDate').value||localDateString();
   const range=weekRange(selected);
@@ -750,38 +698,25 @@ function getReportData(){
    arr:sortShifts(shifts.filter(s=>s.date>=range.start&&s.date<=range.end)),
    label:`${dateLabel(range.start)} – ${dateLabel(range.end)}`,
    period:'Weekly work record · Monday to Sunday',
-   start:range.start,
-   end:range.end
+   start:range.start,end:range.end
   };
  }
-
  const month=document.getElementById('reportMonth').value||currentMonth();
  const start=month+'-01';
  const last=new Date(dateObj(start).getFullYear(),dateObj(start).getMonth()+1,0);
-
  return {
-  type:'monthly',
-  arr:monthShifts(month),
+  type:'monthly',arr:monthShifts(month),
   label:dateObj(start).toLocaleDateString('en-GB',{month:'long',year:'numeric'}),
-  period:'Monthly work record',
-  start,
-  end:localDateString(last)
+  period:'Monthly work record',start,end:localDateString(last)
  };
 }
 
 function renderReports(){
  const type=document.getElementById('reportType').value;
-
  document.getElementById('monthField').classList.toggle('hidden',type==='weekly');
  document.getElementById('weekField').classList.toggle('hidden',type!=='weekly');
-
- if(type==='monthly'&&!document.getElementById('reportMonth').value){
-  document.getElementById('reportMonth').value=currentMonth();
- }
- if(type==='weekly'&&!document.getElementById('reportWeekDate').value){
-  document.getElementById('reportWeekDate').value=localDateString();
- }
-
+ if(type==='monthly'&&!document.getElementById('reportMonth').value)document.getElementById('reportMonth').value=currentMonth();
+ if(type==='weekly'&&!document.getElementById('reportWeekDate').value)document.getElementById('reportWeekDate').value=localDateString();
  renderMonthly();
  drawComparisonCharts();
 }
@@ -791,7 +726,6 @@ function renderMonthly(){
  const arr=data.arr;
  const t=totals(arr);
  const el=document.getElementById('monthlyReport');
-
  el.innerHTML=`
   <div class="panel">
    <h3>${escapeHTML(data.label)} overview</h3>
@@ -804,7 +738,6 @@ function renderMonthly(){
     Regular: ${fmtHours(t.regular)} · Overtime: ${fmtHours(t.overtime)} · Estimated gross earnings before deductions.
    </p>
   </div>
-
   <div class="panel">
    <h3>Daily work record</h3>
    ${arr.length?`
@@ -844,10 +777,8 @@ function lastSixMonths(){
   const key=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
   const arr=monthShifts(key);
   result.push({
-   key,
-   label:d.toLocaleDateString('en-GB',{month:'short'}),
-   earnings:totals(arr).pay,
-   hours:totals(arr).hours
+   key,label:d.toLocaleDateString('en-GB',{month:'short'}),
+   earnings:totals(arr).pay,hours:totals(arr).hours
   });
  }
  return result;
@@ -856,69 +787,57 @@ function lastSixMonths(){
 function drawBarChart(canvasId,items,valueKey,formatter){
  const canvas=document.getElementById(canvasId);
  if(!canvas)return;
-
  const rect=canvas.getBoundingClientRect();
  const width=Math.max(280,rect.width||300);
  const height=240;
  const ratio=window.devicePixelRatio||1;
-
  canvas.width=width*ratio;
  canvas.height=height*ratio;
-
  const ctx=canvas.getContext('2d');
  ctx.scale(ratio,ratio);
  ctx.clearRect(0,0,width,height);
-
  const left=48,right=12,top=24,bottom=38;
  const chartW=width-left-right;
  const chartH=height-top-bottom;
  const maxValue=Math.max(1,...items.map(x=>x[valueKey]));
  const roundedMax=maxValue*1.18;
  const step=roundedMax/4;
-
  ctx.font='10px Arial';
  ctx.textAlign='right';
  ctx.textBaseline='middle';
-
  for(let i=0;i<=4;i++){
   const value=step*i;
   const y=top+chartH-(value/roundedMax)*chartH;
-  ctx.strokeStyle='#293b53';
+  ctx.strokeStyle='#E1EAF1';
   ctx.lineWidth=1;
   ctx.beginPath();
   ctx.moveTo(left,y);
   ctx.lineTo(width-right,y);
   ctx.stroke();
-  ctx.fillStyle='#9eacc1';
+  ctx.fillStyle='#718096';
   ctx.fillText(formatter(value),left-7,y);
  }
-
  const slot=chartW/items.length;
  const barW=Math.min(30,slot*.55);
-
  items.forEach((item,i)=>{
   const value=item[valueKey];
   const barH=(value/roundedMax)*chartH;
   const x=left+i*slot+(slot-barW)/2;
   const y=top+chartH-barH;
-
   const gradient=ctx.createLinearGradient(0,y,0,top+chartH);
-  gradient.addColorStop(0,'#5da9ff');
-  gradient.addColorStop(1,'#39c58a');
-
+  gradient.addColorStop(0,'#65A9DC');
+  gradient.addColorStop(1,'#A9D5F5');
   ctx.fillStyle=gradient;
   ctx.beginPath();
   ctx.roundRect(x,y,barW,Math.max(0,barH),5);
   ctx.fill();
-
-  ctx.fillStyle='#dce6f4';
+  ctx.fillStyle='#294967';
   ctx.textAlign='center';
   ctx.textBaseline='top';
   ctx.fillText(item.label,x+barW/2,top+chartH+9);
  });
-
  if(items.every(x=>x[valueKey]===0)){
-  ctx.fillStyle='#9eacc1';
+  ctx.fillStyle='#718096';
   ctx.textAlign='center';
   ctx.fillText('No recorded data yet',width/2,height/2);
  }
@@ -926,10 +845,7 @@ function drawBarChart(canvasId,items,valueKey,formatter){
 
 function drawComparisonCharts(){
  const data=lastSixMonths();
- drawBarChart('earningsChart',data,'earnings',v=>{
-  if(settings.currency==='RON')return Math.round(v).toString();
-  return Math.round(v).toString();
- });
+ drawBarChart('earningsChart',data,'earnings',v=>Math.round(v).toString());
  drawBarChart('hoursChart',data,'hours',v=>v.toFixed(0)+'h');
 }
 
@@ -959,7 +875,6 @@ function generatePDF(){
 
  const returnUrl=window.location.href;
  const w=window.open('','_blank');
-
  if(!w){
   alert('Please allow pop-ups for Cantor Hours to create the PDF report.');
   return;
@@ -975,41 +890,41 @@ function generatePDF(){
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:#fff}
-body{
-font-family:Arial,sans-serif;color:#17243a;padding:32px;
-position:relative
-}
+body{font-family:Arial,sans-serif;color:#17324D;padding:32px;position:relative}
 .watermark{
 position:fixed;top:50%;left:50%;
 transform:translate(-50%,-50%) rotate(-45deg);
 font-size:65px;font-weight:900;letter-spacing:9px;
-color:#aab4c2;opacity:.10;white-space:nowrap;
+color:#A9D5F5;opacity:.20;white-space:nowrap;
 pointer-events:none;z-index:0
 }
 .pageContent{position:relative;z-index:1}
 .backToolbar{
 display:flex;align-items:center;justify-content:space-between;
 gap:12px;margin:0 0 25px;padding:12px 15px;
-background:#f0f3f8;border:1px solid #dce3ec;border-radius:10px
+background:#F1F8FC;border:1px solid #DCE6EF;border-radius:10px
 }
 .backButton{
-background:#0b1220;color:#fff;border:0;border-radius:9px;
-padding:13px 17px;font-size:13px;font-weight:bold;cursor:pointer
+background:#A9D5F5;color:#17324D;border:1px solid #91C6ED;
+border-radius:9px;padding:13px 17px;font-size:13px;font-weight:bold;cursor:pointer
 }
-.backText{font-size:11px;color:#637188}
-.header{background:#0b1220;color:#fff;padding:28px 30px;border-radius:10px}
-.brand{font-size:12px;letter-spacing:4px;color:#b9c8dc;font-weight:bold}
+.backText{font-size:11px;color:#63778A}
+.header{
+background:#A9D5F5;color:#17324D;padding:28px 30px;border-radius:10px;
+border:1px solid #91C6ED
+}
+.brand{font-size:12px;letter-spacing:4px;color:#426786;font-weight:bold}
 .header h1{font-size:27px;margin:12px 0 5px}
-.sub{font-size:11px;letter-spacing:2px;color:#d5deea}
-.meta{margin-top:18px;font-size:12px;color:#c3d0df}
+.sub{font-size:11px;letter-spacing:2px;color:#426786}
+.meta{margin-top:18px;font-size:12px;color:#42617D}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
-.stat{border:1px solid #dce3ec;border-radius:8px;padding:14px;background:rgba(255,255,255,.85)}
-.stat small{display:block;color:#68778b;text-transform:uppercase;letter-spacing:1px;font-size:9px}
-.stat strong{display:block;font-size:21px;margin-top:8px;color:#0b1220}
+.stat{border:1px solid #DCE6EF;border-radius:8px;padding:14px;background:rgba(255,255,255,.9)}
+.stat small{display:block;color:#68778B;text-transform:uppercase;letter-spacing:1px;font-size:9px}
+.stat strong{display:block;font-size:21px;margin-top:8px;color:#17324D}
 .section{font-size:12px;font-weight:bold;letter-spacing:1.5px;margin:28px 0 10px}
 table{width:100%;border-collapse:collapse;table-layout:fixed}
-th{text-align:left;background:#edf1f6;color:#536176;font-size:8px;letter-spacing:.4px;text-transform:uppercase;padding:10px 5px;overflow-wrap:break-word}
-td{padding:10px 5px;border-bottom:1px solid #e4e9ef;font-size:9px;overflow-wrap:break-word}
+th{text-align:left;background:#E8F3FA;color:#42617D;font-size:8px;letter-spacing:.4px;text-transform:uppercase;padding:10px 5px;overflow-wrap:break-word}
+td{padding:10px 5px;border-bottom:1px solid #E4E9EF;font-size:9px;overflow-wrap:break-word}
 th:nth-child(1),td:nth-child(1){width:12%}
 th:nth-child(2),td:nth-child(2){width:14%}
 th:nth-child(3),td:nth-child(3){width:17%}
@@ -1018,11 +933,11 @@ th:nth-child(5),td:nth-child(5){width:10%}
 th:nth-child(6),td:nth-child(6){width:17%}
 th:nth-child(7),td:nth-child(7){width:20%}
 .totals{display:flex;justify-content:flex-end;margin-top:20px}
-.totalbox{width:260px;border-top:2px solid #0b1220;padding-top:12px}
+.totalbox{width:260px;border-top:2px solid #A9D5F5;padding-top:12px}
 .totalrow{display:flex;justify-content:space-between;margin:8px 0;font-size:11px}
-.totalrow.grand{font-size:17px;font-weight:bold;border-top:1px solid #dce3ec;padding-top:12px;margin-top:14px}
-.footer{border-top:1px solid #e1e6ed;margin-top:42px;padding-top:12px;color:#8290a2;font-size:9px;display:flex;justify-content:space-between}
-.empty{text-align:center;padding:30px;color:#78869a}
+.totalrow.grand{font-size:17px;font-weight:bold;border-top:1px solid #DCE6EF;padding-top:12px;margin-top:14px}
+.footer{border-top:1px solid #E1E6ED;margin-top:42px;padding-top:12px;color:#8290A2;font-size:9px;display:flex;justify-content:space-between}
+.empty{text-align:center;padding:30px;color:#78869A}
 @media(max-width:600px){
 body{padding:15px}
 .backToolbar{align-items:flex-start;flex-direction:column}
@@ -1037,7 +952,7 @@ th,td{padding:7px 3px;font-size:8px}
 body{padding:0}
 .screenOnly{display:none!important}
 .header,.stat,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.watermark{opacity:.10;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.watermark{opacity:.20;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 @page{size:A4;margin:15mm}
 </style>
@@ -1091,12 +1006,9 @@ function renderHistory(){
  const filter=document.getElementById('historyFilter').value;
  const arr=sortShifts(shifts).reverse().filter(s=>!filter||s.date.startsWith(filter));
  const box=document.getElementById('historyList');
-
  if(!arr.length){
-  box.innerHTML='<div class="empty">No shifts found.</div>';
-  return;
+  box.innerHTML='<div class="empty">No shifts found.</div>';return;
  }
-
  box.innerHTML=arr.map(s=>`
   <div class="listitem">
    <div>
@@ -1116,8 +1028,7 @@ document.getElementById('historyFilter').addEventListener('change',renderHistory
 function deleteShift(id){
  if(!confirm('Delete this shift?'))return;
  shifts=shifts.filter(s=>String(s.id)!==String(id));
- save();
- renderHistory();
+ save();renderHistory();
 }
 
 /* BACKUP AND RESTORE */
@@ -1126,11 +1037,8 @@ function downloadJSON(data,filename){
  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
  const url=URL.createObjectURL(blob);
  const a=document.createElement('a');
- a.href=url;
- a.download=filename;
- document.body.appendChild(a);
- a.click();
- a.remove();
+ a.href=url;a.download=filename;
+ document.body.appendChild(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
@@ -1141,22 +1049,13 @@ function backup(){
 
 function validateBackup(data){
  if(!data||!Array.isArray(data.shifts)||!data.settings)throw new Error('Invalid backup');
-
  const cleanShifts=data.shifts.map(s=>{
   if(!s||!s.date||!s.start||!s.end)throw new Error('Invalid shift');
   const rate=Number(s.rate??data.settings.rate??14.5);
   const br=Number(s.br)||0;
   if(!Number.isFinite(rate)||rate<0||br<0)throw new Error('Invalid shift values');
-  return {
-   id:s.id??String(Date.now()+Math.random()),
-   date:String(s.date),
-   start:String(s.start),
-   end:String(s.end),
-   br,
-   rate
-  };
+  return {id:s.id??String(Date.now()+Math.random()),date:String(s.date),start:String(s.start),end:String(s.end),br,rate};
  });
-
  const source=data.settings;
  const cleanSettings={
   rate:Number(source.rate??14.5),
@@ -1164,73 +1063,48 @@ function validateBackup(data){
   multiplier:Number(source.multiplier??1),
   currency:['GBP','EUR','USD','RON'].includes(source.currency)?source.currency:'GBP'
  };
-
  if(!Number.isFinite(cleanSettings.rate)||!Number.isFinite(cleanSettings.threshold)||!Number.isFinite(cleanSettings.multiplier)){
   throw new Error('Invalid settings');
  }
-
  return {shifts:cleanShifts,settings:cleanSettings};
 }
 
 function applyBackup(data){
  const clean=validateBackup(data);
- shifts=clean.shifts;
- settings=clean.settings;
+ shifts=clean.shifts;settings=clean.settings;
  localStorage.setItem(SHIFT_KEY,JSON.stringify(shifts));
  localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));
- saveAutoBackup();
- fillSettings();
- renderAll();
+ saveAutoBackup();fillSettings();renderAll();
 }
 
 function restoreBackup(){
  const file=document.getElementById('restoreFile').files[0];
-
- if(!file){
-  alert('Please choose a JSON backup file first.');
-  return;
- }
-
+ if(!file){alert('Please choose a JSON backup file first.');return;}
  const reader=new FileReader();
-
  reader.onload=()=>{
   try{
    const data=JSON.parse(reader.result);
    validateBackup(data);
-
    if(!confirm('This will replace your current shifts and settings. Continue?'))return;
-
    applyBackup(data);
    alert('Backup restored successfully.');
    document.getElementById('restoreFile').value='';
-  }catch(e){
-   alert('This file is not a valid Cantor Hours backup.');
-  }
+  }catch(e){alert('This file is not a valid Cantor Hours backup.');}
  };
-
  reader.readAsText(file);
 }
 
 function restoreAutoBackup(){
  let data;
-
  try{
   data=JSON.parse(localStorage.getItem(AUTO_BACKUP_KEY)||'null');
   if(!data)throw new Error('No backup');
   validateBackup(data);
- }catch(e){
-  alert('No valid automatic backup was found on this device.');
-  return;
- }
-
+ }catch(e){alert('No valid automatic backup was found on this device.');return;}
  if(!confirm('Restore the last automatic backup? Your current shifts and settings will be replaced.'))return;
-
  try{
-  applyBackup(data);
-  alert('Automatic backup restored successfully.');
- }catch(e){
-  alert('The automatic backup could not be restored.');
- }
+  applyBackup(data);alert('Automatic backup restored successfully.');
+ }catch(e){alert('The automatic backup could not be restored.');}
 }
 
 /* SETTINGS */
@@ -1245,26 +1119,20 @@ function fillSettings(){
 
 document.getElementById('settingsForm').addEventListener('submit',e=>{
  e.preventDefault();
-
  const newSettings={
   rate:Number(document.getElementById('defaultRate').value),
   threshold:Number(document.getElementById('overtimeThreshold').value),
   multiplier:Number(document.getElementById('overtimeMultiplier').value),
   currency:document.getElementById('currency').value
  };
-
  if(!Number.isFinite(newSettings.rate)||newSettings.rate<0||
     !Number.isFinite(newSettings.threshold)||newSettings.threshold<0||
     !Number.isFinite(newSettings.multiplier)||newSettings.multiplier<0){
-  alert('Please check your settings.');
-  return;
+  alert('Please check your settings.');return;
  }
-
  settings=newSettings;
  localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));
- saveAutoBackup();
- renderAll();
- fillSettings();
+ saveAutoBackup();renderAll();fillSettings();
  alert('Settings saved.');
 });
 
