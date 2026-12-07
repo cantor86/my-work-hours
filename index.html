@@ -12,17 +12,10 @@
 
 <style>
 :root{
---background:#060D1A;
---panel:#0B1629;
---button:#10213A;
---accent:#3478C8;
---accent2:#4D91DB;
---line:#1D3452;
---white:#F2F6FC;
---muted:#91A4BD;
---green:#55C69A;
---red:#E36B78;
---shadow:0 8px 26px rgba(0,0,0,.24);
+--background:#060D1A;--panel:#0B1629;--button:#10213A;
+--accent:#3478C8;--accent2:#4D91DB;--line:#1D3452;
+--white:#F2F6FC;--muted:#91A4BD;--green:#55C69A;
+--red:#E36B78;--shadow:0 8px 26px rgba(0,0,0,.24)
 }
 *{box-sizing:border-box}
 html{background:var(--background);scroll-behavior:smooth}
@@ -47,8 +40,7 @@ box-shadow:0 4px 15px rgba(52,120,200,.25)
 .brand p{margin:3px 0 0;color:var(--muted);font-size:11px;letter-spacing:2px;text-transform:uppercase}
 .top-date{font-size:12px;color:var(--muted);text-align:right}
 .hero{
-padding:23px;border-radius:22px;
-background:linear-gradient(135deg,#10213A,#0B1629);
+padding:23px;border-radius:22px;background:linear-gradient(135deg,#10213A,#0B1629);
 border:1px solid #25466D;box-shadow:var(--shadow);margin-bottom:18px
 }
 .eyebrow{font-size:10px;letter-spacing:2px;color:#7EAFE8;text-transform:uppercase}
@@ -75,8 +67,7 @@ transition:.15s;box-shadow:0 3px 12px rgba(0,0,0,.12)
 .back{border:1px solid var(--line);background:var(--button);color:#C7D8ED;border-radius:11px;padding:9px 12px;font-size:12px}
 .panel{
 background:var(--panel);border:1px solid var(--line);
-border-radius:18px;padding:16px;margin-bottom:13px;
-box-shadow:var(--shadow)
+border-radius:18px;padding:16px;margin-bottom:13px;box-shadow:var(--shadow)
 }
 .panel h3{font-size:14px;margin:0 0 14px;color:var(--white)}
 .muted{color:var(--muted)}
@@ -92,12 +83,12 @@ border-radius:11px;padding:12px;outline:none;min-height:44px
 .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
 .btn{
 border:0;border-radius:11px;padding:12px 15px;font-weight:700;
-font-size:12px;background:var(--accent);color:white;
-border:1px solid #4D91DB
+font-size:12px;background:var(--accent);color:white;border:1px solid #4D91DB
 }
 .btn:active{background:#285E9D}
 .btn.secondary{background:var(--button);color:#C8D9ED;border:1px solid var(--line)}
 .btn.danger{background:#351923;color:#F28C99;border:1px solid #63303B}
+.btn.success{background:#12382F;color:#75DDB5;border:1px solid #286B56}
 .btn.full{width:100%}
 .tablewrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:540px}
@@ -105,6 +96,8 @@ th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-
 th{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
 td{color:#CBD8E9}
 .pill{display:inline-block;border-radius:99px;padding:5px 8px;background:#142B48;color:#82B5EF;font-size:10px}
+.pill.paid{background:#12382F;color:#75DDB5}
+.pill.unpaid{background:#3A2A18;color:#F2C47B}
 .monthbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .monthbar button{background:var(--button);color:#C8D9ED;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
 .monthbar strong{font-size:15px;text-align:center;color:var(--white)}
@@ -135,6 +128,14 @@ position:relative;color:#D6E2F2;width:100%;text-align:left
 .chart-legend{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin-top:8px}
 .legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
 .setting-note{padding:12px;border-radius:12px;background:#10213A;border:1px solid var(--line);margin-top:12px}
+.payment-card{border:1px solid var(--line);background:#0D1B30;border-radius:14px;padding:14px;margin:12px 0}
+.payment-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.payment-top strong{font-size:14px}
+.payment-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}
+.payment-metrics div{background:#10213A;border:1px solid var(--line);padding:10px;border-radius:10px;min-width:0}
+.payment-metrics small{display:block;color:var(--muted);font-size:9px;text-transform:uppercase}
+.payment-metrics strong{display:block;margin-top:6px;font-size:14px;overflow-wrap:anywhere}
+.payment-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 @media(min-width:650px){
 .navgrid{grid-template-columns:repeat(3,1fr)}
 .hero h2{font-size:30px}
@@ -142,11 +143,10 @@ position:relative;color:#D6E2F2;width:100%;text-align:left
 .day{min-height:75px;padding:9px}
 }
 @media(max-width:390px){
-.stats{gap:6px}
-.stat{padding:10px}
-.stat strong{font-size:17px}
-.hero{padding:18px}
-.formgrid{gap:9px}
+.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:17px}
+.hero{padding:18px}.formgrid{gap:9px}
+.payment-metrics{gap:5px}.payment-metrics div{padding:8px}
+.payment-metrics strong{font-size:12px}
 }
 </style>
 </head>
@@ -178,7 +178,8 @@ position:relative;color:#D6E2F2;width:100%;text-align:left
   <button class="navcard" onclick="showSection('calendar')"><div class="ico">🗓️</div><strong>My Calendar</strong><span>View your monthly shifts</span></button>
   <button class="navcard" onclick="newShift()"><div class="ico">➕</div><strong>Add Shift</strong><span>Record a new shift</span></button>
   <button class="navcard" onclick="showSection('summary')"><div class="ico">📊</div><strong>My Summary</strong><span>All-time totals</span></button>
-  <button class="navcard" onclick="showSection('reports')"><div class="ico">📈</div><strong>Reports & Statistics</strong><span>Weekly and monthly reports</span></button>
+  <button class="navcard" onclick="showSection('reports')"><div class="ico">📈</div><strong>Reports & Statistics</strong><span>Weekly, monthly and custom reports</span></button>
+  <button class="navcard" onclick="showSection('payments')"><div class="ico">💷</div><strong>My Payments</strong><span>Track paid and unpaid weeks</span></button>
   <button class="navcard" onclick="showSection('history')"><div class="ico">📋</div><strong>Shift History</strong><span>Edit or delete shifts</span></button>
   <button class="navcard" onclick="showSection('backup')"><div class="ico">💾</div><strong>Backup & Restore</strong><span>Keep a safe copy of your data</span></button>
   <button class="navcard" onclick="showSection('settings')"><div class="ico">⚙️</div><strong>Settings</strong><span>Pay rate, currency and overtime</span></button>
@@ -233,6 +234,7 @@ position:relative;color:#D6E2F2;width:100%;text-align:left
    <select id="reportType">
     <option value="monthly">Monthly Report</option>
     <option value="weekly">Weekly Report (Monday–Sunday)</option>
+    <option value="custom">Custom Date Range</option>
    </select>
   </div>
   <div class="field" id="monthField">
@@ -243,10 +245,26 @@ position:relative;color:#D6E2F2;width:100%;text-align:left
    <label for="reportWeekDate">Select a date within the week</label>
    <input type="date" id="reportWeekDate">
   </div>
+  <div id="customRangeFields" class="hidden">
+   <div class="formgrid">
+    <div class="field">
+     <label for="customStartDate">From date</label>
+     <input type="date" id="customStartDate">
+    </div>
+    <div class="field">
+     <label for="customEndDate">To date</label>
+     <input type="date" id="customEndDate">
+    </div>
+   </div>
+   <div class="actions">
+    <button class="btn" onclick="generateCustomReport()">Generate Report</button>
+   </div>
+   <p class="notice">Choose any start and end date. Both dates are included in your report.</p>
+  </div>
   <div class="actions">
    <button class="btn" onclick="generatePDF()">Export Work Report PDF</button>
   </div>
-  <p class="notice">Weekly reports always run from Monday to Sunday. The PDF can be printed or saved.</p>
+  <p class="notice">Weekly reports always run from Monday to Sunday. Custom reports include the selected start and end dates.</p>
  </div>
  <div id="monthlyReport"></div>
  <div class="panel">
@@ -261,6 +279,16 @@ position:relative;color:#D6E2F2;width:100%;text-align:left
  </div>
 </section>
 
+<section class="section" id="payments">
+ <div class="section-head"><h2>My Payments</h2><button class="back" onclick="goHome()">← Home</button></div>
+ <div class="panel">
+  <h3>Weekly payment tracker</h3>
+  <p class="notice">Your shifts are grouped into Monday–Sunday weeks. Estimated pay is calculated from your recorded shifts and overtime settings. Mark a week as paid only after you have received the money.</p>
+  <div id="paymentsSummary"></div>
+ </div>
+ <div id="paymentsList"></div>
+</section>
+
 <section class="section" id="history">
  <div class="section-head"><h2>Shift History</h2><button class="back" onclick="goHome()">← Home</button></div>
  <div class="panel">
@@ -273,7 +301,7 @@ position:relative;color:#D6E2F2;width:100%;text-align:left
  <div class="section-head"><h2>Backup & Restore</h2><button class="back" onclick="goHome()">← Home</button></div>
  <div class="panel">
   <h3>Automatic local backup</h3>
-  <p class="notice">Cantor Hours automatically saves a recovery copy on this device whenever your shifts or settings change. This backup is stored locally and is not synchronised with other devices.</p>
+  <p class="notice">Cantor Hours automatically saves a recovery copy on this device whenever your shifts, settings or payment records change. This backup is stored locally and is not synchronised with other devices.</p>
   <div class="setting-note">
    <div class="listitem">
     <div><strong>Automatic backup status</strong><small id="autoBackupStatus">Checking backup…</small></div>
@@ -284,12 +312,12 @@ position:relative;color:#D6E2F2;width:100%;text-align:left
  </div>
  <div class="panel">
   <h3>Export backup</h3>
-  <p class="notice">Download a JSON backup containing your shifts and settings. Keep this file somewhere safe.</p>
+  <p class="notice">Download a JSON backup containing your shifts, settings and payment records. Keep this file somewhere safe.</p>
   <button class="btn full" onclick="backup()">Download JSON Backup</button>
  </div>
  <div class="panel">
   <h3>Restore backup</h3>
-  <p class="notice">Choose a previous Cantor Hours JSON backup. Restoring replaces the current shifts and settings.</p>
+  <p class="notice">Choose a previous Cantor Hours JSON backup. Restoring replaces the current shifts, settings and payment records. Older backups without payment information are also supported.</p>
   <div class="field"><label for="restoreFile">Backup file</label><input type="file" id="restoreFile" accept=".json,application/json"></div>
   <div class="actions"><button class="btn secondary" onclick="restoreBackup()">Restore Data</button></div>
  </div>
@@ -340,10 +368,12 @@ position:relative;color:#D6E2F2;width:100%;text-align:left
 const SHIFT_KEY='myShifts';
 const SETTINGS_KEY='myWorkHoursSettings';
 const AUTO_BACKUP_KEY='cantorHoursAutomaticBackup';
-const APP_VERSION=4;
+const PAYMENTS_KEY='cantorHoursPayments';
+const APP_VERSION=5;
 
 let shifts=loadShifts();
 let settings=loadSettings();
+let payments=loadPayments();
 let calendarCursor=new Date();
 let selectedDate=null;
 
@@ -371,8 +401,139 @@ function loadSettings(){
  }catch(e){return defaults}
 }
 
+/* PAYMENT DATA */
+
+function loadPayments(){
+ try{
+  const x=JSON.parse(localStorage.getItem(PAYMENTS_KEY)||'[]');
+  if(!Array.isArray(x))return [];
+  return x.filter(p=>
+   p&&typeof p.weekStart==='string'&&
+   /^\d{4}-\d{2}-\d{2}$/.test(p.weekStart)&&
+   p.status==='paid'&&typeof p.paidAt==='string'
+  ).map(p=>({
+   weekStart:p.weekStart,
+   status:'paid',
+   paidAt:p.paidAt
+  }));
+ }catch(e){return []}
+}
+
+function savePayments(){
+ localStorage.setItem(PAYMENTS_KEY,JSON.stringify(payments));
+}
+
+function getPayment(week){
+ return payments.find(p=>p.weekStart===week&&p.status==='paid')||null;
+}
+
+function markWeekPaid(week){
+ const weekShifts=shifts.filter(s=>weekStart(s.date)===week);
+ if(!weekShifts.length){
+  alert('There are no shifts recorded for this week.');
+  return;
+ }
+ const existing=getPayment(week);
+ if(existing){
+  if(!confirm('Mark this week as UNPAID again?'))return;
+  payments=payments.filter(p=>p.weekStart!==week);
+ }else{
+  if(!confirm('Confirm that you have received payment for this week?'))return;
+  payments.push({
+   weekStart:week,
+   status:'paid',
+   paidAt:new Date().toISOString()
+  });
+ }
+ savePayments();
+ saveAutoBackup();
+ renderPayments();
+}
+
+function paymentWeeks(){
+ const groups={};
+ shifts.forEach(s=>{
+  const key=weekStart(s.date);
+  if(!groups[key])groups[key]=[];
+  groups[key].push(s);
+ });
+ return Object.keys(groups).sort((a,b)=>b.localeCompare(a)).map(key=>{
+  const range=weekRange(key);
+  const arr=sortShifts(groups[key]);
+  return {
+   weekStart:key,
+   start:range.start,
+   end:range.end,
+   shifts:arr,
+   totals:totals(arr),
+   payment:getPayment(key)
+  };
+ });
+}
+
+function renderPayments(){
+ const weeks=paymentWeeks();
+ const paid=weeks.filter(w=>w.payment);
+ const unpaid=weeks.filter(w=>!w.payment);
+ const paidTotal=paid.reduce((sum,w)=>sum+w.totals.pay,0);
+ const unpaidTotal=unpaid.reduce((sum,w)=>sum+w.totals.pay,0);
+ const totalHours=weeks.reduce((sum,w)=>sum+w.totals.hours,0);
+
+ document.getElementById('paymentsSummary').innerHTML=`
+  <div class="stats">
+   <div class="stat"><small>Paid weeks</small><strong>${paid.length}</strong></div>
+   <div class="stat"><small>Unpaid weeks</small><strong>${unpaid.length}</strong></div>
+   <div class="stat"><small>Unpaid estimate</small><strong>${money(unpaidTotal)}</strong></div>
+  </div>
+  <p class="notice" style="margin-top:12px">
+   Total recorded hours: <b>${fmtHours(totalHours)}</b><br>
+   Estimated amount marked paid: <b>${money(paidTotal)}</b><br>
+   Estimated amount still unpaid: <b>${money(unpaidTotal)}</b>
+  </p>
+ `;
+
+ const box=document.getElementById('paymentsList');
+ if(!weeks.length){
+  box.innerHTML='<div class="panel"><div class="empty">No shifts recorded yet. Your weekly payments will appear here after you add shifts.</div></div>';
+  return;
+ }
+
+ box.innerHTML=weeks.map(w=>{
+  const isPaid=!!w.payment;
+  const paidDate=isPaid?new Date(w.payment.paidAt).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'';
+  return `
+   <div class="payment-card">
+    <div class="payment-top">
+     <strong>${dateLabel(w.start)} – ${dateLabel(w.end)}</strong>
+     <span class="pill ${isPaid?'paid':'unpaid'}">${isPaid?'PAID':'UNPAID'}</span>
+    </div>
+    <div class="payment-metrics">
+     <div><small>Hours worked</small><strong>${fmtHours(w.totals.hours)}</strong></div>
+     <div><small>Estimated gross</small><strong>${money(w.totals.pay)}</strong></div>
+     <div><small>Shifts</small><strong>${w.totals.shifts}</strong></div>
+    </div>
+    <div class="payment-actions">
+     <span class="notice">${isPaid?'Payment confirmed: '+escapeHTML(paidDate):'Waiting for payment confirmation'}</span>
+     <button class="btn ${isPaid?'secondary':'success'}" onclick="markWeekPaid('${w.weekStart}')">
+      ${isPaid?'MARK AS UNPAID':'MARK AS PAID'}
+     </button>
+    </div>
+   </div>
+  `;
+ }).join('');
+}
+
+/* BACKUP DATA */
+
 function backupPayload(){
- return {app:'Cantor Hours',version:APP_VERSION,exportedAt:new Date().toISOString(),shifts:shifts,settings:settings};
+ return {
+  app:'Cantor Hours',
+  version:APP_VERSION,
+  exportedAt:new Date().toISOString(),
+  shifts:shifts,
+  settings:settings,
+  payments:payments
+ };
 }
 
 function saveAutoBackup(){
@@ -385,6 +546,7 @@ function saveAutoBackup(){
 function save(){
  localStorage.setItem(SHIFT_KEY,JSON.stringify(shifts));
  localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));
+ savePayments();
  saveAutoBackup();
  renderAll();
 }
@@ -524,6 +686,7 @@ function showSection(id){
  document.getElementById(id).classList.add('active');
  if(id==='calendar')renderCalendar();
  if(id==='reports')renderReports();
+ if(id==='payments')renderPayments();
  if(id==='history')renderHistory();
  if(id==='summary')renderSummary();
  if(id==='settings')fillSettings();
@@ -549,6 +712,7 @@ function renderAll(){
  renderHome();
  if(document.getElementById('calendar').classList.contains('active'))renderCalendar();
  if(document.getElementById('reports').classList.contains('active'))renderReports();
+ if(document.getElementById('payments').classList.contains('active'))renderPayments();
  if(document.getElementById('history').classList.contains('active'))renderHistory();
  if(document.getElementById('summary').classList.contains('active'))renderSummary();
  updateCurrencyLabels();
@@ -677,10 +841,11 @@ function renderSummary(){
  `;
 }
 
-/* WEEKLY AND MONTHLY REPORTS */
+/* WEEKLY, MONTHLY AND CUSTOM REPORTS */
 
 function getReportData(){
  const type=document.getElementById('reportType').value;
+
  if(type==='weekly'){
   const selected=document.getElementById('reportWeekDate').value||localDateString();
   const range=weekRange(selected);
@@ -692,6 +857,21 @@ function getReportData(){
    start:range.start,end:range.end
   };
  }
+
+ if(type==='custom'){
+  const start=document.getElementById('customStartDate').value;
+  const end=document.getElementById('customEndDate').value;
+  if(!start||!end)throw new Error('Please select both the start date and end date.');
+  if(start>end)throw new Error('The start date cannot be later than the end date.');
+  return {
+   type:'custom',
+   arr:sortShifts(shifts.filter(s=>s.date>=start&&s.date<=end)),
+   label:`${dateLabel(start)} – ${dateLabel(end)}`,
+   period:'Custom date range work record',
+   start,end
+  };
+ }
+
  const month=document.getElementById('reportMonth').value||currentMonth();
  const start=month+'-01';
  const last=new Date(dateObj(start).getFullYear(),dateObj(start).getMonth()+1,0);
@@ -704,19 +884,48 @@ function getReportData(){
 
 function renderReports(){
  const type=document.getElementById('reportType').value;
- document.getElementById('monthField').classList.toggle('hidden',type==='weekly');
+ document.getElementById('monthField').classList.toggle('hidden',type!=='monthly');
  document.getElementById('weekField').classList.toggle('hidden',type!=='weekly');
- if(type==='monthly'&&!document.getElementById('reportMonth').value)document.getElementById('reportMonth').value=currentMonth();
- if(type==='weekly'&&!document.getElementById('reportWeekDate').value)document.getElementById('reportWeekDate').value=localDateString();
+ document.getElementById('customRangeFields').classList.toggle('hidden',type!=='custom');
+
+ if(type==='monthly'&&!document.getElementById('reportMonth').value)
+  document.getElementById('reportMonth').value=currentMonth();
+ if(type==='weekly'&&!document.getElementById('reportWeekDate').value)
+  document.getElementById('reportWeekDate').value=localDateString();
+ if(type==='custom'){
+  if(!document.getElementById('customStartDate').value)
+   document.getElementById('customStartDate').value=localDateString();
+  if(!document.getElementById('customEndDate').value)
+   document.getElementById('customEndDate').value=localDateString();
+ }
  renderMonthly();
  drawComparisonCharts();
 }
 
+function generateCustomReport(){
+ try{
+  if(document.getElementById('reportType').value!=='custom'){
+   document.getElementById('reportType').value='custom';
+  }
+  const data=getReportData();
+  renderMonthly();
+  const t=totals(data.arr);
+  alert(`Custom report generated.\n\nPeriod: ${data.label}\nShifts: ${t.shifts}\nHours: ${fmtHours(t.hours)}\nEstimated gross pay: ${money(t.pay)}`);
+ }catch(e){
+  alert(e.message||'Please check your selected dates.');
+ }
+}
+
 function renderMonthly(){
- const data=getReportData();
+ const el=document.getElementById('monthlyReport');
+ let data;
+ try{data=getReportData();}
+ catch(e){
+  el.innerHTML=`<div class="panel"><div class="empty">${escapeHTML(e.message)}</div></div>`;
+  return;
+ }
  const arr=data.arr;
  const t=totals(arr);
- const el=document.getElementById('monthlyReport');
  el.innerHTML=`
   <div class="panel">
    <h3>${escapeHTML(data.label)} overview</h3>
@@ -757,6 +966,8 @@ function renderMonthly(){
 document.getElementById('reportType').addEventListener('change',renderReports);
 document.getElementById('reportMonth').addEventListener('change',renderReports);
 document.getElementById('reportWeekDate').addEventListener('change',renderReports);
+document.getElementById('customStartDate').addEventListener('change',renderMonthly);
+document.getElementById('customEndDate').addEventListener('change',renderMonthly);
 
 /* MONTHLY COMPARISON CHARTS */
 
@@ -799,14 +1010,9 @@ function drawBarChart(canvasId,items,valueKey,formatter){
  for(let i=0;i<=4;i++){
   const value=step*i;
   const y=top+chartH-(value/roundedMax)*chartH;
-  ctx.strokeStyle='#1D3452';
-  ctx.lineWidth=1;
-  ctx.beginPath();
-  ctx.moveTo(left,y);
-  ctx.lineTo(width-right,y);
-  ctx.stroke();
-  ctx.fillStyle='#91A4BD';
-  ctx.fillText(formatter(value),left-7,y);
+  ctx.strokeStyle='#1D3452';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(width-right,y);ctx.stroke();
+  ctx.fillStyle='#91A4BD';ctx.fillText(formatter(value),left-7,y);
  }
  const slot=chartW/items.length;
  const barW=Math.min(30,slot*.55);
@@ -816,21 +1022,16 @@ function drawBarChart(canvasId,items,valueKey,formatter){
   const x=left+i*slot+(slot-barW)/2;
   const y=top+chartH-barH;
   const gradient=ctx.createLinearGradient(0,y,0,top+chartH);
-  gradient.addColorStop(0,'#3478C8');
-  gradient.addColorStop(1,'#10213A');
-  ctx.fillStyle=gradient;
-  ctx.beginPath();
+  gradient.addColorStop(0,'#3478C8');gradient.addColorStop(1,'#10213A');
+  ctx.fillStyle=gradient;ctx.beginPath();
   if(ctx.roundRect)ctx.roundRect(x,y,barW,Math.max(0,barH),5);
   else ctx.rect(x,y,barW,Math.max(0,barH));
   ctx.fill();
-  ctx.fillStyle='#CBD8E9';
-  ctx.textAlign='center';
-  ctx.textBaseline='top';
+  ctx.fillStyle='#CBD8E9';ctx.textAlign='center';ctx.textBaseline='top';
   ctx.fillText(item.label,x+barW/2,top+chartH+9);
  });
  if(items.every(x=>x[valueKey]===0)){
-  ctx.fillStyle='#91A4BD';
-  ctx.textAlign='center';
+  ctx.fillStyle='#91A4BD';ctx.textAlign='center';
   ctx.fillText('No recorded data yet',width/2,height/2);
  }
 }
@@ -844,7 +1045,10 @@ function drawComparisonCharts(){
 /* PDF EXPORT */
 
 function generatePDF(){
- const data=getReportData();
+ let data;
+ try{data=getReportData();}
+ catch(e){alert(e.message||'Please check the report dates.');return;}
+
  const arr=data.arr;
  const t=totals(arr);
  const overtime=calculateOvertime(arr);
@@ -1058,15 +1262,33 @@ function validateBackup(data){
  if(!Number.isFinite(cleanSettings.rate)||!Number.isFinite(cleanSettings.threshold)||!Number.isFinite(cleanSettings.multiplier)){
   throw new Error('Invalid settings');
  }
- return {shifts:cleanShifts,settings:cleanSettings};
+
+ /* Older backups may not contain a payments property. */
+ const cleanPayments=Array.isArray(data.payments)?data.payments.filter(p=>
+  p&&typeof p.weekStart==='string'&&
+  /^\d{4}-\d{2}-\d{2}$/.test(p.weekStart)&&
+  p.status==='paid'&&typeof p.paidAt==='string'&&
+  !Number.isNaN(Date.parse(p.paidAt))
+ ).map(p=>({
+  weekStart:p.weekStart,
+  status:'paid',
+  paidAt:p.paidAt
+ })):[];
+
+ return {shifts:cleanShifts,settings:cleanSettings,payments:cleanPayments};
 }
 
 function applyBackup(data){
  const clean=validateBackup(data);
- shifts=clean.shifts;settings=clean.settings;
+ shifts=clean.shifts;
+ settings=clean.settings;
+ payments=clean.payments;
  localStorage.setItem(SHIFT_KEY,JSON.stringify(shifts));
  localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));
- saveAutoBackup();fillSettings();renderAll();
+ savePayments();
+ saveAutoBackup();
+ fillSettings();
+ renderAll();
 }
 
 function restoreBackup(){
@@ -1077,7 +1299,7 @@ function restoreBackup(){
   try{
    const data=JSON.parse(reader.result);
    validateBackup(data);
-   if(!confirm('This will replace your current shifts and settings. Continue?'))return;
+   if(!confirm('This will replace your current shifts, settings and payment records. Continue?'))return;
    applyBackup(data);
    alert('Backup restored successfully.');
    document.getElementById('restoreFile').value='';
@@ -1093,7 +1315,7 @@ function restoreAutoBackup(){
   if(!data)throw new Error('No backup');
   validateBackup(data);
  }catch(e){alert('No valid automatic backup was found on this device.');return;}
- if(!confirm('Restore the last automatic backup? Your current shifts and settings will be replaced.'))return;
+ if(!confirm('Restore the last automatic backup? Your current shifts, settings and payment records will be replaced.'))return;
  try{
   applyBackup(data);alert('Automatic backup restored successfully.');
  }catch(e){alert('The automatic backup could not be restored.');}
@@ -1139,6 +1361,8 @@ document.getElementById('shiftDate').value=localDateString();
 document.getElementById('shiftRate').value=settings.rate;
 document.getElementById('reportMonth').value=currentMonth();
 document.getElementById('reportWeekDate').value=localDateString();
+document.getElementById('customStartDate').value=localDateString();
+document.getElementById('customEndDate').value=localDateString();
 
 updateCurrencyLabels();
 renderAll();
