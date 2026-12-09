@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -106,22 +107,18 @@ function updateAutoBackupStatus(){const el=$('autoBackupStatus');if(!el)return;c
 function applyLanguage(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(T[lang][k])el.textContent=tr(k)});$('todayLabel').textContent=new Date().toLocaleDateString(lang==='ro'?'ro-RO':'en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});$('shiftRateLabel').textContent=`${tr('hourlyRate')} (${currencySymbol()})`;$('defaultRateLabel').textContent=`${tr('hourlyRate')} (${currencySymbol()})`;renderAll()}
 function applyTheme(){document.documentElement.dataset.theme=settings.theme||'dark';$('theme-color')?.setAttribute('content',settings.theme==='light'?'#EEF3F9':'#060D1A')}
 
-/* NAVIGARE REPARATĂ */
 function showSection(id){
     const target=$(id);
     const home=$('homeView');
     if(!target||!home)return;
-
     home.style.display='none';
     document.querySelectorAll('.section').forEach(section=>{
         section.classList.remove('active');
         section.style.display='none';
     });
-
     target.style.display='block';
     target.classList.add('active');
     window.scrollTo(0,0);
-
     try{
         if(id==='calendar')renderCalendar();
         if(id==='reports')renderReports();
@@ -137,27 +134,18 @@ function showSection(id){
 function goHome(){
     const home=$('homeView');
     if(!home)return;
-
     document.querySelectorAll('.section').forEach(section=>{
         section.classList.remove('active');
         section.style.display='none';
     });
-
     home.style.display='block';
     home.style.visibility='visible';
-
     window.scrollTo(0,0);
-
-    try{
-        renderHome();
-    }catch(error){
-        console.error('Cantor Hours home error:',error);
-    }
+    try{renderHome()}catch(error){console.error('Cantor Hours home error:',error)}
 }
 window.goHome=goHome;
 window.showSection=showSection;
 
-/* Butoanele Home au un singur mecanism de navigare */
 document.addEventListener('click',function(event){
     const button=event.target.closest('[data-go-home]');
     if(!button)return;
@@ -187,7 +175,109 @@ function renderWeeklyStats(){const thisStart=weekStart(localDateString()),prevDa
 function lastSixMonths(){const out=[],now=new Date();for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1),key=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`,t=totals(monthShifts(key));out.push({label:d.toLocaleDateString(lang==='ro'?'ro-RO':'en-GB',{month:'short'}),earnings:t.pay,hours:t.hours})}return out}
 function drawBarChart(id,items,key,formatter){const c=$(id);if(!c)return;const w=Math.max(280,c.getBoundingClientRect().width||300),h=240,r=window.devicePixelRatio||1;c.width=w*r;c.height=h*r;const x=c.getContext('2d');x.scale(r,r);x.clearRect(0,0,w,h);const l=48,rt=12,top=24,b=38,cw=w-l-rt,ch=h-top-b,max=Math.max(1,...items.map(v=>v[key]))*1.18;x.font='10px Arial';x.textAlign='right';x.textBaseline='middle';for(let i=0;i<=4;i++){const v=max*i/4,y=top+ch-v/max*ch;x.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--line');x.beginPath();x.moveTo(l,y);x.lineTo(w-rt,y);x.stroke();x.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--muted');x.fillText(formatter(v),l-7,y)}const slot=cw/items.length,bw=Math.min(30,slot*.55);items.forEach((it,i)=>{const bh=it[key]/max*ch,xx=l+i*slot+(slot-bw)/2,yy=top+ch-bh;x.fillStyle='#3478C8';x.fillRect(xx,yy,bw,bh);x.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--white');x.textAlign='center';x.textBaseline='top';x.fillText(it.label,xx+bw/2,top+ch+9)});if(items.every(v=>!v[key])){x.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--muted');x.textAlign='center';x.fillText(tr('noData'),w/2,h/2)}}
 function drawComparisonCharts(){const a=lastSixMonths();drawBarChart('earningsChart',a,'earnings',v=>Math.round(v).toString());drawBarChart('hoursChart',a,'hours',v=>v.toFixed(0)+'h')}
-function generatePDF(){let d;try{d=getReportData()}catch(e){alert(e.message);return}const t=totals(d.arr),ot=calculateOvertime(d.arr),rows=d.arr.map(s=>`<tr><td>${dateLabel(s.date,{weekday:'long'})}</td><td>${dateLabel(s.date)}</td><td>${escapeHTML(recordTitle(s))}</td><td>${isWork(s)?shiftBreak(s)+' min':'—'}</td><td>${(isWork(s)?shiftHours(s):Number(s.hours||0)).toFixed(2)} h</td><td>${money(s.rate??settings.rate)}</td><td>${money(shiftPay(s,ot[s.id]))}</td></tr>`).join(''),w=window.open('','_blank');if(!w){alert('Please allow pop-ups to create the PDF report.');return}const back=window.location.href;w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Cantor Hours – ${escapeHTML(d.label)}</title><style>*{box-sizing:border-box}body{font-family:Arial;color:#10213A;padding:30px;position:relative}.watermark{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-45deg);font-size:65px;font-weight:900;letter-spacing:9px;color:#3478C8;opacity:.13;white-space:nowrap;z-index:0}.content{position:relative;z-index:1}.toolbar{display:flex;justify-content:space-between;margin-bottom:24px;padding:12px;background:#0B1629;border-radius:10px;color:white}.toolbar button{background:#3478C8;color:white;border:0;border-radius:8px;padding:12px;font-weight:bold}.header{background:#0B1629;color:#F2F6FC;padding:28px;border-radius:10px}.brand{letter-spacing:4px;color:#82B5EF;font-size:12px;font-weight:bold}.header h1{font-size:27px;margin:12px 0 5px}.sub{font-size:11px;color:#A9BCD4;letter-spacing:2px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.stat{border:1px solid #DCE4EF;border-radius:8px;padding:14px}.stat small{display:block;color:#68778B;text-transform:uppercase;font-size:9px}.stat strong{display:block;font-size:20px;margin-top:8px}h3{font-size:12px;letter-spacing:1.5px;margin:28px 0 10px}table{width:100%;border-collapse:collapse;table-layout:fixed}th{background:#10213A;color:#fff;font-size:8px;padding:10px 5px;text-align:left}td{padding:9px 5px;border-bottom:1px solid #E4E9EF;font-size:9px;overflow-wrap:anywhere}.footer{border-top:1px solid #ddd;margin-top:40px;padding-top:12px;font-size:9px;color:#8290A2}@media print{.screenOnly{display:none}body{padding:0}.header,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}@page{size:A4;margin:15mm}</style></head><body><div class="watermark">CANTOR HOURS</div><div class="content"><div class="toolbar screenOnly"><button type="button" onclick="window.location.replace(${JSON.stringify(back)})">← BACK TO CANTOR HOURS</button><span>Return to your main application</span></div><div class="header"><div class="brand">CANTOR HOURS</div><h1>${escapeHTML(d.label)}</h1><div class="sub">PERSONAL WORKING HOURS STATEMENT</div><p>${escapeHTML(d.period)} · Generated ${new Date().toLocaleDateString()}</p></div><div class="stats"><div class="stat"><small>Total shifts</small><strong>${t.shifts}</strong></div><div class="stat"><small>Total hours worked</small><strong>${t.hours.toFixed(2)} h</strong></div><div class="stat"><small>Estimated gross earnings</small><strong>${money(t.pay)}</strong></div></div><h3>DAILY WORK RECORD</h3><table><thead><tr><th>Day</th><th>Date</th><th>Start / Finish or leave</th><th>Break</th><th>Hours</th><th>Hourly rate</th><th>Gross pay</th></tr></thead><tbody>${rows||'<tr><td colspan="7">No records for this period.</td></tr>'}</tbody></table><p style="text-align:right;margin-top:22px"><b>Regular:</b> ${t.regular.toFixed(2)}h &nbsp; <b>Overtime:</b> ${t.overtime.toFixed(2)}h &nbsp; <b>Total:</b> ${money(t.pay)}</p><div class="footer">CANTOR HOURS · PERSONAL WORK RECORD</div></div><script>window.onload=()=>setTimeout(()=>window.print(),500)<\/script></body></html>`);w.document.close()}
+
+/* PDF EXPORT – RETURN TO CANTOR HOURS FIX */
+function generatePDF(){
+    let d;
+    try{d=getReportData()}catch(e){alert(e.message);return}
+    const t=totals(d.arr),ot=calculateOvertime(d.arr);
+    const rows=d.arr.map(s=>`<tr><td>${dateLabel(s.date,{weekday:'long'})}</td><td>${dateLabel(s.date)}</td><td>${escapeHTML(recordTitle(s))}</td><td>${isWork(s)?shiftBreak(s)+' min':'—'}</td><td>${(isWork(s)?shiftHours(s):Number(s.hours||0)).toFixed(2)} h</td><td>${money(s.rate??settings.rate)}</td><td>${money(shiftPay(s,ot[s.id]))}</td></tr>`).join('');
+    const w=window.open('','_blank');
+    if(!w){alert('Please allow pop-ups to create the PDF report.');return}
+    const back=window.location.href;
+    const returnScript=`
+        function returnToApp(){
+            let returned=false;
+            try{
+                if(window.opener && !window.opener.closed){
+                    window.opener.focus();
+                    if(typeof window.opener.goHome==='function'){
+                        window.opener.goHome();
+                        returned=true;
+                    }
+                }
+            }catch(error){
+                console.log('Cantor Hours return:',error);
+            }
+            if(returned){
+                setTimeout(function(){window.close()},150);
+                return;
+            }
+            window.location.replace(${JSON.stringify(back)});
+        }
+        window.onload=function(){
+            setTimeout(function(){
+                window.print();
+            },500);
+        };
+    `;
+    w.document.open();
+    w.document.write(`<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cantor Hours – ${escapeHTML(d.label)}</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;color:#10213A;padding:30px;position:relative}
+.watermark{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-45deg);font-size:65px;font-weight:900;letter-spacing:9px;color:#3478C8;opacity:.13;white-space:nowrap;z-index:0;pointer-events:none}
+.content{position:relative;z-index:1}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px;padding:12px;background:#0B1629;border-radius:10px;color:white}
+.toolbar button{background:#3478C8;color:white;border:0;border-radius:8px;padding:12px;font-weight:bold;cursor:pointer}
+.header{background:#0B1629;color:#F2F6FC;padding:28px;border-radius:10px}
+.brand{letter-spacing:4px;color:#82B5EF;font-size:12px;font-weight:bold}
+.header h1{font-size:27px;margin:12px 0 5px}
+.sub{font-size:11px;color:#A9BCD4;letter-spacing:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.stat{border:1px solid #DCE4EF;border-radius:8px;padding:14px}
+.stat small{display:block;color:#68778B;text-transform:uppercase;font-size:9px}
+.stat strong{display:block;font-size:20px;margin-top:8px}
+h3{font-size:12px;letter-spacing:1.5px;margin:28px 0 10px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{background:#10213A;color:#fff;font-size:8px;padding:10px 5px;text-align:left}
+td{padding:9px 5px;border-bottom:1px solid #E4E9EF;font-size:9px;overflow-wrap:anywhere}
+.footer{border-top:1px solid #ddd;margin-top:40px;padding-top:12px;font-size:9px;color:#8290A2}
+@media print{
+.screenOnly{display:none!important}
+body{padding:0}
+.header,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@page{size:A4;margin:15mm}
+</style>
+</head>
+<body>
+<div class="watermark">CANTOR HOURS</div>
+<div class="content">
+<div class="toolbar screenOnly">
+<button type="button" onclick="returnToApp()">← BACK TO CANTOR HOURS</button>
+<span>Return to your main application</span>
+</div>
+<div class="header">
+<div class="brand">CANTOR HOURS</div>
+<h1>${escapeHTML(d.label)}</h1>
+<div class="sub">PERSONAL WORKING HOURS STATEMENT</div>
+<p>${escapeHTML(d.period)} · Generated ${new Date().toLocaleDateString()}</p>
+</div>
+<div class="stats">
+<div class="stat"><small>Total shifts</small><strong>${t.shifts}</strong></div>
+<div class="stat"><small>Total hours worked</small><strong>${t.hours.toFixed(2)} h</strong></div>
+<div class="stat"><small>Estimated gross earnings</small><strong>${money(t.pay)}</strong></div>
+</div>
+<h3>DAILY WORK RECORD</h3>
+<table>
+<thead><tr><th>Day</th><th>Date</th><th>Start / Finish or leave</th><th>Break</th><th>Hours</th><th>Hourly rate</th><th>Gross pay</th></tr></thead>
+<tbody>${rows||'<tr><td colspan="7">No records for this period.</td></tr>'}</tbody>
+</table>
+<p style="text-align:right;margin-top:22px"><b>Regular:</b> ${t.regular.toFixed(2)}h &nbsp; <b>Overtime:</b> ${t.overtime.toFixed(2)}h &nbsp; <b>Total:</b> ${money(t.pay)}</p>
+<div class="footer">CANTOR HOURS · PERSONAL WORK RECORD</div>
+</div>
+<script>${returnScript}<\/script>
+</body>
+</html>`);
+    w.document.close();
+}
+
 function exportExcel(){if(!window.XLSX){alert(tr('excelMissing'));return}const data=shifts.map(s=>({Date:s.date,Type:isWork(s)?'Work':s.type,Start:s.start||'',Finish:s.end||'',Start2:s.start2||'',Finish2:s.end2||'',BreakMinutes:isWork(s)?shiftBreak(s):'',Hours:isWork(s)?shiftHours(s):Number(s.hours||0),HourlyRate:Number(s.rate??settings.rate),EstimatedPay:shiftPay(s),Notes:s.note||''}));const summary=[{Metric:'Total work hours',Value:totals(shifts).hours},{Metric:'Total shifts',Value:totals(shifts).shifts},{Metric:'Estimated total pay',Value:totals(shifts).pay},{Metric:'Currency',Value:settings.currency},{Metric:'Overtime threshold',Value:settings.threshold},{Metric:'Overtime multiplier',Value:settings.multiplier}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(data),'Records');XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(summary),'Summary');XLSX.writeFile(wb,`cantor-hours-${localDateString()}.xlsx`)}
 function paymentWeeks(){const groups={};shifts.filter(isWork).forEach(s=>(groups[weekStart(s.date)]??=[]).push(s));return Object.keys(groups).sort((a,b)=>b.localeCompare(a)).map(k=>{const r=weekRange(k),arr=sortShifts(groups[k]);return{weekStart:k,start:r.start,end:r.end,shifts:arr,totals:totals(arr),payment:payments.find(p=>p.weekStart===k&&p.status==='paid')}})}
 function markWeekPaid(week){const group=paymentWeeks().find(x=>x.weekStart===week);if(!group){alert(tr('noWeekShifts'));return}const p=payments.find(x=>x.weekStart===week&&x.status==='paid');if(p){if(!confirm(tr('confirmUnpaid')))return;payments=payments.filter(x=>x.weekStart!==week)}else{if(!confirm(tr('confirmPaid')))return;payments.push({weekStart:week,status:'paid',paidAt:new Date().toISOString()})}save();renderPayments()}
