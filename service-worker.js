@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME='cantor-hours-v220';
+const CACHE_NAME='cantor-hours-v240';
 const SCOPE=new URL(self.registration.scope);
 const urlFor=name=>new URL(name,SCOPE).href;
 const CORE=['index.html','manifest.json','apple-touch-icon.png','icon-512.png','icon-512.png?v=15'];
